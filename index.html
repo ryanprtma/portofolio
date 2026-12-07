@@ -16,10 +16,10 @@
     <link rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&amp;family=Roboto:wght@300;400;500;700&amp;display=swap" />
   </noscript>
-  <link href="css/font-awesome/css/all.min.css?ver=1.2.1" rel="stylesheet">
-  <link href="css/mdb.min.css?ver=1.2.1" rel="stylesheet">
-  <link href="css/aos.css?ver=1.2.1" rel="stylesheet">
-  <link href="css/main.css?ver=1.2.1" rel="stylesheet">
+  <link href="css/font-awesome/css/all.min.css?ver=1.3.0" rel="stylesheet">
+  <link href="css/mdb.min.css?ver=1.3.0" rel="stylesheet">
+  <link href="css/aos.css?ver=1.3.0" rel="stylesheet">
+  <link href="css/main.css?ver=1.3.0" rel="stylesheet">
   <noscript>
     <style type="text/css">
       [data-aos] {
@@ -38,6 +38,9 @@
         <div class="site-nav">
           <nav role="navigation">
             <ul class="nav justify-content-center">
+              <li class="nav-item"><a class="nav-link" href="#portfolio" title="Portfolio"><span
+                    class="menu-title">Portfolio</span></a>
+              </li>
               <li class="nav-item"><a class="nav-link" href="#about" title="About"><span
                     class="menu-title">About</span></a>
               </li>
@@ -49,9 +52,6 @@
               </li>
               <li class="nav-item"><a class="nav-link" href="#education" title="Education"><span
                     class="menu-title">Education</span></a>
-              </li>
-              <li class="nav-item"><a class="nav-link" href="#portfolio" title="Portfolio"><span
-                    class="menu-title">Portfolio</span></a>
               </li>
               <li class="nav-item"><a class="nav-link" href="#contact" title="Contact"><span
                     class="menu-title">Contact</span></a>
@@ -94,6 +94,146 @@
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shadow-1-strong bg-white my-5 p-5 d-print-none" id="portfolio">
+          <div class="portfolio-section">
+            <h2 class="h2 fw-light mb-4">Portfolio</h2>
+
+            <div class="project-tabs" role="tablist" aria-label="Project categories">
+              <button class="project-tab active" id="tab-ai-agent" role="tab" aria-selected="true"
+                aria-controls="pane-ai-agent" data-project-tab="pane-ai-agent">
+                <span class="project-tab-label">AI-Agent</span>
+                <span class="stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+              </button>
+              <button class="project-tab" id="tab-saas" role="tab" aria-selected="false" aria-controls="pane-saas"
+                data-project-tab="pane-saas" tabindex="-1">
+                <span class="project-tab-label">SaaS</span>
+                <span class="stars" aria-label="4 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
+              </button>
+              <button class="project-tab" id="tab-iot" role="tab" aria-selected="false" aria-controls="pane-iot"
+                data-project-tab="pane-iot" tabindex="-1">
+                <span class="project-tab-label">IoT</span>
+                <span class="stars" aria-label="3 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
+              </button>
+              <button class="project-tab" id="tab-blog" role="tab" aria-selected="false" aria-controls="pane-blog"
+                data-project-tab="pane-blog" tabindex="-1">
+                <span class="project-tab-label">Blog</span>
+                <span class="stars" aria-label="3 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
+              </button>
+              <button class="project-tab" id="tab-other" role="tab" aria-selected="false" aria-controls="pane-other"
+                data-project-tab="pane-other" tabindex="-1">
+                <span class="project-tab-label">Other Project</span>
+                <span class="stars" aria-label="3 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
+              </button>
+            </div>
+
+            <!-- AI-Agent -->
+            <div class="project-pane active" id="pane-ai-agent" role="tabpanel" aria-labelledby="tab-ai-agent">
+              <div class="row g-0">
+                <div class="col-md-6"><a href="https://zelda-fe.vercel.app/home" target="_blank" rel="noopener"><img
+                      class="img-fluid project-thumb" src="images/project-xelda.webp?v=2" width="800" height="500"
+                      alt="Xelda dashboard" loading="lazy" /></a></div>
+                <div class="col-md-6 d-flex align-items-center">
+                  <div class="m-4 mt-md-2">
+                    <p class="text-teal text-small">NextJs / NestJs / OpenAI / Mapbox / Prompt Engineering / Natural
+                      Language Understanding</p>
+                    <h3>Xelda &mdash; Location Intelligence AI Agent</h3>
+                    <p class="text-muted">An AI agent for location intelligence. Ask in plain language and it analyzes
+                      location data to produce location summaries, detect location anomalies, and surface movement
+                      patterns, all visualized on interactive Mapbox maps.</p>
+                    <p class="text-muted"><a href="https://zelda-fe.vercel.app/home" target="_blank"
+                        rel="noopener">Link-></a></p>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-0 portfolio-reverse">
+                <div class="col-md-6 d-flex align-items-center">
+                  <div class="m-4 mt-md-2 text-end">
+                    <p class="text-teal text-small">NestJs / NextJs / OpenAI / Prompt Engineering / SQL Query Generator /
+                      Guardrail</p>
+                    <h3>InsightStream &mdash; Sales Analytics AI Agent</h3>
+                    <p class="text-muted">An AI analytics assistant for product sales and marketing. Users ask questions
+                      about products, audiences, campaigns, or performance in natural language; the agent turns them into
+                      SQL queries, guarded by validation rules so only safe, read-only queries run, then explains the
+                      results and visualizes the data.</p>
+                    <p class="text-muted"><a href="https://insightsream-fe-production.up.railway.app/" target="_blank"
+                        rel="noopener">Link-></a></p>
+                  </div>
+                </div>
+                <div class="col-md-6"><a href="https://insightsream-fe-production.up.railway.app/" target="_blank"
+                    rel="noopener"><img class="img-fluid project-thumb" src="images/project-insightstream.webp"
+                      width="800" height="500" alt="InsightStream analytics assistant" loading="lazy" /></a></div>
+              </div>
+            </div>
+
+            <!-- SaaS -->
+            <div class="project-pane" id="pane-saas" role="tabpanel" aria-labelledby="tab-saas" hidden>
+              <div class="coming-soon">
+                <i class="fas fa-hourglass-half"></i>
+                <p class="mb-0">Projects coming soon.</p>
+              </div>
+            </div>
+
+            <!-- IoT -->
+            <div class="project-pane" id="pane-iot" role="tabpanel" aria-labelledby="tab-iot" hidden>
+              <div class="row g-0">
+                <div class="col-md-6"><a href="https://fisika-mipa-unsri.com/LoRa/" target="_blank" rel="noopener"><img
+                      class="img-fluid project-thumb" src="images/project-1.jpg" width="800" height="500"
+                      alt="Monitoring Website" loading="lazy" /></a></div>
+                <div class="col-md-6 d-flex align-items-center">
+                  <div class="m-4 mt-md-2">
+                    <p class="text-teal text-small">Frontend / Backend / PHP / HTML / CSS / JavaScript</p>
+                    <h3>Monitoring Website</h3>
+                    <p class="text-muted"><a href="https://fisika-mipa-unsri.com/LoRa/" target="_blank"
+                        rel="noopener">Link-></a></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blog -->
+            <div class="project-pane" id="pane-blog" role="tabpanel" aria-labelledby="tab-blog" hidden>
+              <div class="coming-soon">
+                <i class="fas fa-hourglass-half"></i>
+                <p class="mb-0">Articles coming soon.</p>
+              </div>
+            </div>
+
+            <!-- Other Project -->
+            <div class="project-pane" id="pane-other" role="tabpanel" aria-labelledby="tab-other" hidden>
+              <div class="row g-0">
+                <div class="col-md-6"><a href="https://distracted-allen-6e1c7e.netlify.app/" target="_blank"
+                    rel="noopener"><img class="img-fluid project-thumb" src="images/project-2.jpg" width="800"
+                      height="500" alt="Games and Movies Info Website" loading="lazy" /></a></div>
+                <div class="col-md-6 d-flex align-items-center">
+                  <div class="m-4 mt-md-2">
+                    <p class="text-teal text-small">Frontend / React Js / HTML / CSS / JavaScript</p>
+                    <h3>Games and Movies Info Website</h3>
+                    <p class="text-muted"><a href="https://distracted-allen-6e1c7e.netlify.app/" target="_blank"
+                        rel="noopener">Link-></a></p>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-0 portfolio-reverse">
+                <div class="col-md-6 d-flex align-items-center">
+                  <div class="m-4 mt-md-2 text-end">
+                    <p class="text-teal text-small">Frontend / Backend / PHP / Laravel / Vue / HTML / CSS / JavaScript</p>
+                    <h3>Crowd Funding Website With Laravel And Vue</h3>
+                    <p class="text-muted"><a href="https://drive.google.com/drive/u/3/folders/1_cxAclN175ZuPs0sGBn0yWDSc2wmQnv1"
+                        target="_blank" rel="noopener">Link-></a></p>
+                  </div>
+                </div>
+                <div class="col-md-6"><a href="https://drive.google.com/drive/u/3/folders/1_cxAclN175ZuPs0sGBn0yWDSc2wmQnv1"
+                    target="_blank" rel="noopener"><img class="img-fluid project-thumb" src="images/project-3.jpg"
+                      width="800" height="500" alt="Crowd Funding Website" loading="lazy" /></a></div>
               </div>
             </div>
           </div>
@@ -343,46 +483,6 @@
           </div>
         </div>
       </div>
-      <div class="shadow-1-strong bg-white my-5 p-5 d-print-none" id="portfolio">
-        <div class="portfolio-section">
-          <h2 class="h2 fw-light mb-4">Portfolio</h2>
-          <div class="row g-0">
-            <div class="col-md-6"><a href="http://www.fisika-mipa-unsri.com/" target="_blank"><img class="img-fluid"
-                  src="images/project-1.jpg" width="800" height="500" /></a></div>
-            <div class="col-md-6 d-flex align-items-center" data-aos="fade-left" data-aos-delay="100">
-              <div class="m-4 mt-md-2">
-                <p class="text-teal text-small">Frontend / Bakckend/ PHP / HTML / CSS / JavaScript</p>
-                <h3>Monitoring Website</h3>
-                <p class="text-muted"><a href="https://fisika-mipa-unsri.com/LoRa/">Link-></a></p>
-              </div>
-            </div>
-          </div>
-          <div class="row g-0 portfolio-reverse">
-            <div class="col-md-6 d-flex align-items-center" data-aos="fade-right" data-aos-delay="100">
-              <div class="m-4 mt-md-2 text-end">
-                <p class="text-teal text-small">Frontend / React Js / HTML / CSS / JavaScript</p>
-                <h3>Games and Movies Info Website</h3>
-                <p class="text-muted"><a href="https://distracted-allen-6e1c7e.netlify.app/">Link-></a></p>
-              </div>
-            </div>
-            <div class="col-md-6"><a href="https://distracted-allen-6e1c7e.netlify.app/" target="_blank"><img
-                  class="img-fluid" src="images/project-2.jpg" width="800" height="500" /></a></div>
-          </div>
-          <div class="row g-0">
-            <div class="col-md-6"><a href="https://drive.google.com/drive/u/3/folders/1_cxAclN175ZuPs0sGBn0yWDSc2wmQnv1"
-                target="_blank"><img class="img-fluid" src="images/project-3.jpg" width="800" height="500" /></a></div>
-            <div class="col-md-6 d-flex align-items-center" data-aos="fade-left" data-aos-delay="100">
-              <div class="m-4 mt-md-2">
-                <p class="text-teal text-small">Frontend / Backend / PHP / Laravel / HTML / CSS / JavaScript</p>
-                <h3>Crowd Funding Website With Laravel And Vue</h3>
-                <p class="text-muted"><a
-                    href="https://drive.google.com/drive/u/3/folders/1_cxAclN175ZuPs0sGBn0yWDSc2wmQnv1">Link-></a></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="shadow-1-strong bg-white my-5 p-5" id="contact">
         <div class="contant-section">
           <h2 class="h2 fw-light text mb-4">Contact</h2>
@@ -435,9 +535,9 @@
       </div>
     </div>
   </footer>
-  <script src="scripts/mdb.min.js?ver=1.2.1"></script>
-  <script src="scripts/aos.js?ver=1.2.1"></script>
-  <script src="scripts/main.js?ver=1.2.1"></script>
+  <script src="scripts/mdb.min.js?ver=1.3.0"></script>
+  <script src="scripts/aos.js?ver=1.3.0"></script>
+  <script src="scripts/main.js?ver=1.3.0"></script>
 </body>
 
 </html>
