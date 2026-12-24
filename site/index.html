@@ -181,7 +181,7 @@
         <button onclick="navigateTo('home', 'work')" class="link-underline text-ink hover:text-accent transition-colors">Work</button>
         <button onclick="navigateTo('home', 'stack')" class="link-underline text-ink hover:text-accent transition-colors">Tech Stack</button>
         <button onclick="navigateTo('home', 'experience')" class="link-underline text-ink hover:text-accent transition-colors">Experience</button>
-        <button onclick="navigateTo('detail', 'mumtaz-school')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
+        <button onclick="navigateTo('detail', 'xelda')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
       </nav>
 
       <!-- Availability Badge -->
@@ -301,8 +301,211 @@
 
     const PROJECTS = [
       {
-        id: 'mumtaz-school',
+        id: 'xelda',
         index: '01',
+        category: 'AI Agent',
+        title: 'Xelda',
+        subtitle: 'Location Intelligence AI Agent',
+        year: '2026',
+        role: 'AI Engineer & Full Stack Developer',
+        shortDesc: 'AI agent for location intelligence. Ask in plain language and it analyzes location data to produce summaries, detect anomalies, and surface movement patterns on interactive maps.',
+        problem: 'Raw location data is hard to read at scale, and useful patterns stay hidden in long lists of points.',
+        solution: 'An interactive map interface with an AI chat window that summarizes the location data being viewed.',
+        tags: ['Next.js', 'React.js', 'TypeScript', 'Mapbox'],
+        techBreakdown: [
+          { name: 'Next.js 15', role: 'Web App', rationale: 'App Router with protected routes and role-based access.' },
+          { name: 'Mapbox GL', role: 'Interactive Maps', rationale: 'Displays location history and heatmaps.' },
+          { name: 'TanStack Query & Zustand', role: 'State', rationale: 'Separates server data from local interface state.' },
+          { name: 'LLM API', role: 'AI Chat', rationale: 'Requests go through a server-side route, so provider keys stay off the browser.' }
+        ],
+        highlights: [
+          'AI chat window with streamed answers.',
+          'Map views with heatmaps and historical timelines.',
+          'Role-based access from administrator to client.'
+        ],
+        demo: {
+          url: 'https://zelda-fe.vercel.app/login',
+          username: 'demo@xelda.local',
+          password: 'demo',
+          roleLabel: 'Demo Admin',
+          note: 'Click "Try the demo" on the login page to enter directly. All people, numbers, and movements are fictional.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter the application with one click.',
+            image: 'images/previews/xelda-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Click "Try the demo"', desc: 'The demo account signs in automatically. You can also type the credentials shown on this page.' }
+            ]
+          },
+          {
+            id: 'modules',
+            index: '02',
+            title: 'Choosing a Module',
+            summary: 'Start from the home page and pick the kind of analysis you need.',
+            image: 'images/previews/xelda-modules.webp',
+            steps: [
+              { title: 'Look at the Home Page', desc: 'Six modules are available, each with its own color and purpose.' },
+              { title: 'Open a Module', desc: 'Click a card, such as "Zonai" for location movement.' }
+            ]
+          },
+          {
+            id: 'map',
+            index: '03',
+            title: 'Correlated Locations Map',
+            summary: 'See where fictional subjects visited the same places.',
+            image: 'images/previews/xelda-map.webp',
+            steps: [
+              { title: 'Open Case Management', desc: 'In Zonai, choose the folder icon in the left sidebar, then open a case.' },
+              { title: 'Read the Map', desc: 'Markers show visited locations. The left panel lists the places the subjects have in common.' },
+              { title: 'Change the Map Style', desc: 'Switch between Dark, Standard, and Satellite at the top right.' }
+            ]
+          },
+          {
+            id: 'reports',
+            index: '04',
+            title: 'Reports',
+            summary: 'Browse generated reports and their status.',
+            image: 'images/previews/xelda-reports.webp',
+            steps: [
+              { title: 'Open Xelda Report', desc: 'Choose "Xelda Report" on the home page, then the folder icon in the left sidebar.' },
+              { title: 'Check the Status', desc: 'The table shows the timeframe, creation date, and whether each report is completed.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'kuantum-hr',
+        index: '02',
+        category: 'AI Agent',
+        title: 'Kuantum HR',
+        subtitle: 'AI Interview & Recruitment Platform',
+        year: '2026',
+        role: 'AI Engineer & Full Stack Developer (Team Project)',
+        shortDesc: 'Recruitment platform with a recruiter workspace and a candidate portal. Recruiters post jobs, set up AI interviews, and compare candidates by score.',
+        problem: 'Screening many applicants by hand takes time, and interview notes are hard to compare fairly between candidates.',
+        solution: 'One platform where candidates apply and receive an AI interview invitation, while recruiters review scores and summaries side by side.',
+        tags: ['React.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
+        techBreakdown: [
+          { name: 'React & Vite', role: 'Web App', rationale: 'Separate areas for recruiters and job seekers in a single application.' },
+          { name: 'Express & TypeScript', role: 'REST API', rationale: 'Modules for jobs, applications, interview sessions, and results.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Versioned SQL migrations with demo data that refreshes itself.' },
+          { name: 'GitHub Actions', role: 'CI/CD', rationale: 'Checks the build and publishes the API as a Docker image.' }
+        ],
+        highlights: [
+          'Interview personas: Technical Advisor, Peer Engineer, and Product Leader.',
+          'Candidate comparison and interview results for each job.',
+          'Access codes for candidates to enter their interview.',
+          'Started at the Sprout Hackathon as a team project.'
+        ],
+        demo: {
+          url: 'https://kuantum-hr-indol.vercel.app/login',
+          username: 'kuantum-hr-demo@yopmail.com',
+          password: 'demo1234',
+          roleLabel: 'Recruiter',
+          note: 'The login form is already filled in. The first login can take several seconds. All companies and candidates are fictional.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter as a recruiter or as a job seeker.',
+            image: 'images/previews/kuantum-hr-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The demo email and password are already filled in.' },
+              { title: 'Choose a Role', desc: 'Pick "Recruiter" or "Job Seeker" above the form. The email changes to match the role.' },
+              { title: 'Enter the Workspace', desc: 'Click "Log In" as a recruiter or "Enter Portal" as a job seeker.' }
+            ]
+          },
+          {
+            id: 'recruiter',
+            index: '02',
+            title: 'Reviewing Candidates',
+            summary: 'Follow applicants from job post to interview result.',
+            image: 'images/previews/kuantum-hr-recruiter.webp',
+            steps: [
+              { title: 'Open a Job', desc: 'Choose "Jobs" in the sidebar and open a job to see its applicants.' },
+              { title: 'Read the Results', desc: 'Open "Interview Results" for the score and summary of each finished interview.' },
+              { title: 'Compare Candidates', desc: 'Use "Comparison" to see scores side by side.' }
+            ]
+          },
+          {
+            id: 'candidate',
+            index: '03',
+            title: 'Candidate Portal',
+            summary: 'See the process from the applicant side.',
+            image: 'images/previews/kuantum-hr-candidate.webp',
+            steps: [
+              { title: 'Log In as a Job Seeker', desc: 'Choose "Job Seeker" on the login page and click "Enter Portal".' },
+              { title: 'Check Your Applications', desc: '"My Applications" shows the status and next step of each application.' },
+              { title: 'Browse Open Jobs', desc: 'Open "Marketplace" to see available positions.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'insightstream',
+        index: '03',
+        category: 'AI Agent',
+        title: 'InsightStream',
+        subtitle: 'Sales & Marketing Analytics Agent',
+        year: '2026',
+        role: 'AI Engineer & Full Stack Developer',
+        shortDesc: 'Chat assistant for marketing teams. Ask about products, audiences, campaigns, or performance in plain language and get an answer drawn from real query results.',
+        problem: 'Marketing teams need quick answers from their data, but writing SQL or waiting for a report slows down everyday decisions.',
+        solution: 'An AI service turns each question into SQL, the backend validates it against strict rules, and the result comes back as a short explanation with a table or chart.',
+        tags: ['Next.js', 'Node.js', 'FastAPI', 'SQLite', 'Groq'],
+        techBreakdown: [
+          { name: 'Next.js', role: 'Chat UI', rationale: 'Shows answers as text, tables, or bar charts depending on the result.' },
+          { name: 'Express & TypeScript', role: 'Backend API', rationale: 'Clean Architecture backend that owns the database and all SQL safety rules.' },
+          { name: 'FastAPI & Groq', role: 'AI Service', rationale: 'Classifies intent, generates SQL, and writes the answer in Indonesian.' },
+          { name: 'SQLite', role: 'Data Store', rationale: 'Seeded with sample products, audiences, campaigns, and performance metrics.' }
+        ],
+        highlights: [
+          'Only single SELECT statements on approved tables and columns can run.',
+          'Results are limited to 100 rows per query.',
+          'The AI service never connects to the database directly.',
+          'Three separate services, each with its own tests in GitHub Actions.'
+        ],
+        demo: {
+          url: 'https://insightsream-fe-production.up.railway.app/',
+          note: 'No account needed. The assistant answers in Indonesian, using sample data.'
+        },
+        features: [
+          {
+            id: 'ask',
+            index: '01',
+            title: 'Asking a Question',
+            summary: 'Get answers from the sample marketing data in plain language.',
+            image: 'images/previews/insightstream-ask.webp',
+            steps: [
+              { title: 'Open the Chat', desc: 'Use the "Open Live Demo" button. No login is required.' },
+              { title: 'Type a Question', desc: 'Try "Tampilkan 5 produk dengan harga tertinggi" (show the 5 highest-priced products), then click "Tanya".' },
+              { title: 'Read the Answer', desc: 'A reply usually takes a few seconds. Lists appear as a table or chart under the explanation.' }
+            ]
+          },
+          {
+            id: 'explore',
+            index: '02',
+            title: 'Exploring the Data',
+            summary: 'Know what the assistant can answer and how to follow up.',
+            image: 'images/previews/insightstream-explore.webp',
+            steps: [
+              { title: 'Check the Summary Bar', desc: 'The top of the page shows total products, active campaigns, and conversion.' },
+              { title: 'Ask About Four Topics', desc: 'The data covers products, audiences, campaigns, and performance metrics.' },
+              { title: 'Ask a Follow-Up', desc: 'Continue in the same chat. The conversation history is sent along with your next question.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mumtaz-school',
+        index: '04',
         category: 'SaaS',
         title: 'Mumtaz School Platform',
         subtitle: 'Multi-School Management System',
@@ -378,209 +581,6 @@
             steps: [
               { title: 'Open the CBT Menu', desc: 'In Back Office, expand "CBT" and choose "Quiz".' },
               { title: 'Review the Question Sets', desc: 'The list shows the exam type, class, teacher, and number of questions.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'insightstream',
-        index: '02',
-        category: 'AI Agent',
-        title: 'InsightStream',
-        subtitle: 'Sales & Marketing Analytics Agent',
-        year: '2026',
-        role: 'AI Engineer & Full Stack Developer',
-        shortDesc: 'Chat assistant for marketing teams. Ask about products, audiences, campaigns, or performance in plain language and get an answer drawn from real query results.',
-        problem: 'Marketing teams need quick answers from their data, but writing SQL or waiting for a report slows down everyday decisions.',
-        solution: 'An AI service turns each question into SQL, the backend validates it against strict rules, and the result comes back as a short explanation with a table or chart.',
-        tags: ['Next.js', 'Node.js', 'FastAPI', 'SQLite', 'Groq'],
-        techBreakdown: [
-          { name: 'Next.js', role: 'Chat UI', rationale: 'Shows answers as text, tables, or bar charts depending on the result.' },
-          { name: 'Express & TypeScript', role: 'Backend API', rationale: 'Clean Architecture backend that owns the database and all SQL safety rules.' },
-          { name: 'FastAPI & Groq', role: 'AI Service', rationale: 'Classifies intent, generates SQL, and writes the answer in Indonesian.' },
-          { name: 'SQLite', role: 'Data Store', rationale: 'Seeded with sample products, audiences, campaigns, and performance metrics.' }
-        ],
-        highlights: [
-          'Only single SELECT statements on approved tables and columns can run.',
-          'Results are limited to 100 rows per query.',
-          'The AI service never connects to the database directly.',
-          'Three separate services, each with its own tests in GitHub Actions.'
-        ],
-        demo: {
-          url: 'https://insightsream-fe-production.up.railway.app/',
-          note: 'No account needed. The assistant answers in Indonesian, using sample data.'
-        },
-        features: [
-          {
-            id: 'ask',
-            index: '01',
-            title: 'Asking a Question',
-            summary: 'Get answers from the sample marketing data in plain language.',
-            image: 'images/previews/insightstream-ask.webp',
-            steps: [
-              { title: 'Open the Chat', desc: 'Use the "Open Live Demo" button. No login is required.' },
-              { title: 'Type a Question', desc: 'Try "Tampilkan 5 produk dengan harga tertinggi" (show the 5 highest-priced products), then click "Tanya".' },
-              { title: 'Read the Answer', desc: 'A reply usually takes a few seconds. Lists appear as a table or chart under the explanation.' }
-            ]
-          },
-          {
-            id: 'explore',
-            index: '02',
-            title: 'Exploring the Data',
-            summary: 'Know what the assistant can answer and how to follow up.',
-            image: 'images/previews/insightstream-explore.webp',
-            steps: [
-              { title: 'Check the Summary Bar', desc: 'The top of the page shows total products, active campaigns, and conversion.' },
-              { title: 'Ask About Four Topics', desc: 'The data covers products, audiences, campaigns, and performance metrics.' },
-              { title: 'Ask a Follow-Up', desc: 'Continue in the same chat. The conversation history is sent along with your next question.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'kuantum-hr',
-        index: '03',
-        category: 'AI Agent',
-        title: 'Kuantum HR',
-        subtitle: 'AI Interview & Recruitment Platform',
-        year: '2026',
-        role: 'AI Engineer & Full Stack Developer (Team Project)',
-        shortDesc: 'Recruitment platform with a recruiter workspace and a candidate portal. Recruiters post jobs, set up AI interviews, and compare candidates by score.',
-        problem: 'Screening many applicants by hand takes time, and interview notes are hard to compare fairly between candidates.',
-        solution: 'One platform where candidates apply and receive an AI interview invitation, while recruiters review scores and summaries side by side.',
-        tags: ['React.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
-        techBreakdown: [
-          { name: 'React & Vite', role: 'Web App', rationale: 'Separate areas for recruiters and job seekers in a single application.' },
-          { name: 'Express & TypeScript', role: 'REST API', rationale: 'Modules for jobs, applications, interview sessions, and results.' },
-          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Versioned SQL migrations with demo data that refreshes itself.' },
-          { name: 'GitHub Actions', role: 'CI/CD', rationale: 'Checks the build and publishes the API as a Docker image.' }
-        ],
-        highlights: [
-          'Interview personas: Technical Advisor, Peer Engineer, and Product Leader.',
-          'Candidate comparison and interview results for each job.',
-          'Access codes for candidates to enter their interview.',
-          'Started at the Sprout Hackathon as a team project.'
-        ],
-        demo: {
-          url: 'https://kuantum-hr-indol.vercel.app/login',
-          username: 'kuantum-hr-demo@yopmail.com',
-          password: 'demo1234',
-          roleLabel: 'Recruiter',
-          note: 'The login form is already filled in. The first login can take several seconds. All companies and candidates are fictional.'
-        },
-        features: [
-          {
-            id: 'login',
-            index: '01',
-            title: 'Login & Demo Access',
-            summary: 'Enter as a recruiter or as a job seeker.',
-            image: 'images/previews/kuantum-hr-login.webp',
-            steps: [
-              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The demo email and password are already filled in.' },
-              { title: 'Choose a Role', desc: 'Pick "Recruiter" or "Job Seeker" above the form. The email changes to match the role.' },
-              { title: 'Enter the Workspace', desc: 'Click "Log In" as a recruiter or "Enter Portal" as a job seeker.' }
-            ]
-          },
-          {
-            id: 'recruiter',
-            index: '02',
-            title: 'Reviewing Candidates',
-            summary: 'Follow applicants from job post to interview result.',
-            image: 'images/previews/kuantum-hr-recruiter.webp',
-            steps: [
-              { title: 'Open a Job', desc: 'Choose "Jobs" in the sidebar and open a job to see its applicants.' },
-              { title: 'Read the Results', desc: 'Open "Interview Results" for the score and summary of each finished interview.' },
-              { title: 'Compare Candidates', desc: 'Use "Comparison" to see scores side by side.' }
-            ]
-          },
-          {
-            id: 'candidate',
-            index: '03',
-            title: 'Candidate Portal',
-            summary: 'See the process from the applicant side.',
-            image: 'images/previews/kuantum-hr-candidate.webp',
-            steps: [
-              { title: 'Log In as a Job Seeker', desc: 'Choose "Job Seeker" on the login page and click "Enter Portal".' },
-              { title: 'Check Your Applications', desc: '"My Applications" shows the status and next step of each application.' },
-              { title: 'Browse Open Jobs', desc: 'Open "Marketplace" to see available positions.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'xelda',
-        index: '04',
-        category: 'AI Agent',
-        title: 'Xelda',
-        subtitle: 'Location Intelligence AI Agent',
-        year: '2026',
-        role: 'AI Engineer & Full Stack Developer',
-        shortDesc: 'AI agent for location intelligence. Ask in plain language and it analyzes location data to produce summaries, detect anomalies, and surface movement patterns on interactive maps.',
-        problem: 'Raw location data is hard to read at scale, and useful patterns stay hidden in long lists of points.',
-        solution: 'An interactive map interface with an AI chat window that summarizes the location data being viewed.',
-        tags: ['Next.js', 'React.js', 'TypeScript', 'Mapbox'],
-        techBreakdown: [
-          { name: 'Next.js 15', role: 'Web App', rationale: 'App Router with protected routes and role-based access.' },
-          { name: 'Mapbox GL', role: 'Interactive Maps', rationale: 'Displays location history and heatmaps.' },
-          { name: 'TanStack Query & Zustand', role: 'State', rationale: 'Separates server data from local interface state.' },
-          { name: 'LLM API', role: 'AI Chat', rationale: 'Requests go through a server-side route, so provider keys stay off the browser.' }
-        ],
-        highlights: [
-          'AI chat window with streamed answers.',
-          'Map views with heatmaps and historical timelines.',
-          'Role-based access from administrator to client.'
-        ],
-        demo: {
-          url: 'https://zelda-fe.vercel.app/login',
-          username: 'demo@xelda.local',
-          password: 'demo',
-          roleLabel: 'Demo Admin',
-          note: 'Click "Try the demo" on the login page to enter directly. All people, numbers, and movements are fictional.'
-        },
-        features: [
-          {
-            id: 'login',
-            index: '01',
-            title: 'Login & Demo Access',
-            summary: 'Enter the application with one click.',
-            image: 'images/previews/xelda-login.webp',
-            steps: [
-              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
-              { title: 'Click "Try the demo"', desc: 'The demo account signs in automatically. You can also type the credentials shown on this page.' }
-            ]
-          },
-          {
-            id: 'modules',
-            index: '02',
-            title: 'Choosing a Module',
-            summary: 'Start from the home page and pick the kind of analysis you need.',
-            image: 'images/previews/xelda-modules.webp',
-            steps: [
-              { title: 'Look at the Home Page', desc: 'Six modules are available, each with its own color and purpose.' },
-              { title: 'Open a Module', desc: 'Click a card, such as "Zonai" for location movement.' }
-            ]
-          },
-          {
-            id: 'map',
-            index: '03',
-            title: 'Correlated Locations Map',
-            summary: 'See where fictional subjects visited the same places.',
-            image: 'images/previews/xelda-map.webp',
-            steps: [
-              { title: 'Open Case Management', desc: 'In Zonai, choose the folder icon in the left sidebar, then open a case.' },
-              { title: 'Read the Map', desc: 'Markers show visited locations. The left panel lists the places the subjects have in common.' },
-              { title: 'Change the Map Style', desc: 'Switch between Dark, Standard, and Satellite at the top right.' }
-            ]
-          },
-          {
-            id: 'reports',
-            index: '04',
-            title: 'Reports',
-            summary: 'Browse generated reports and their status.',
-            image: 'images/previews/xelda-reports.webp',
-            steps: [
-              { title: 'Open Xelda Report', desc: 'Choose "Xelda Report" on the home page, then the folder icon in the left sidebar.' },
-              { title: 'Check the Status', desc: 'The table shows the timeframe, creation date, and whether each report is completed.' }
             ]
           }
         ]
@@ -663,7 +663,7 @@
     // ==========================================
     let currentState = {
       view: 'home', // 'home' | 'detail' | 'howto'
-      projectId: 'mumtaz-school',
+      projectId: 'xelda',
       featureId: 'login',
       selectedCategory: 'All',
     };
