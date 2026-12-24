@@ -887,11 +887,102 @@
             ]
           }
         ]
+      },
+      {
+        id: 'mumtaz-accounting',
+        index: '09',
+        category: 'Finance',
+        title: 'Mumtaz Accounting',
+        subtitle: 'School Accounting & Budgeting',
+        year: '2025',
+        role: 'Full Stack Developer',
+        shortDesc: 'Accounting web app for schools. Bills, payments, and expenses post to the ledger on their own, and budgets and fund requests are tracked against real spending.',
+        problem: 'School treasurers record bills, spending, and budgets in separate places, so reports have to be put together by hand.',
+        solution: 'One ledger behind every transaction. Each bill, payment, expense, and advance creates its own journal, and the reports read straight from it.',
+        tags: ['Laravel', 'PHP', 'Vue.js', 'Inertia.js', 'PostgreSQL'],
+        techBreakdown: [
+          { name: 'Laravel 11 / PHP 8.3', role: 'Backend', rationale: 'Services for transactions, journals, budgets, assets, and approvals.' },
+          { name: 'Vue 3 & Inertia', role: 'Web App', rationale: 'Single-page screens on top of Laravel routes, without a separate API.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Stores the double-entry ledger and the budget history.' },
+          { name: 'GitHub Actions & Vercel', role: 'Test & Deploy', rationale: 'Every push seeds a new database, runs the tests, and deploys. The demo data resets every night.' }
+        ],
+        highlights: [
+          'Automatic double-entry journals for bills, payments, expenses, and advances.',
+          'General ledger, profit and loss, cash flow, and balance sheet reports.',
+          'School budget (RAPBS) with realization per month.',
+          'Fund requests with step-by-step approval, advances, and final settlement.'
+        ],
+        demo: {
+          url: 'https://accounting-demo-ryanprtma.vercel.app/login',
+          username: 'demo@sekolah-demo.example',
+          password: 'demo-akuntansi',
+          roleLabel: 'Demo Admin',
+          note: 'The app is in Indonesian. The school, people, and amounts are fictional, and the data resets every night at 01:00 WIB.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter the demo school with one click.',
+            image: 'images/previews/mumtaz-accounting-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The first load can take a few seconds.' },
+              { title: 'Click "Coba demo tanpa daftar"', desc: 'You are signed in as the school admin. No typing is needed.' }
+            ]
+          },
+          {
+            id: 'dashboard',
+            index: '02',
+            title: 'Dashboard',
+            summary: 'See unpaid bills, advances, and monthly cash at a glance.',
+            image: 'images/previews/mumtaz-accounting-dashboard.webp',
+            steps: [
+              { title: 'Read the Cards', desc: 'They show unpaid bills, paid bills, open advances, and total spending.' },
+              { title: 'Compare the Months', desc: 'The chart puts cash received next to spending for each month.' }
+            ]
+          },
+          {
+            id: 'billing',
+            index: '03',
+            title: 'Bills & Payments',
+            summary: 'Bill a student, then record a full or partial payment.',
+            image: 'images/previews/mumtaz-accounting-billing.webp',
+            steps: [
+              { title: 'Create a Bill', desc: 'Open "Transaksi", then "Penagihan", and click "Tambah". Choose a customer, click "Tambah Detail" to add an item with its price, then click "Simpan".' },
+              { title: 'Record a Payment', desc: 'Open "Penerimaan" and click "Tambah". Choose the same customer and a cash account, click "Pilih Tagihan", and enter the amount paid.' },
+              { title: 'Print It', desc: 'Click the printer icon in the list to open a printable invoice or receipt.' }
+            ]
+          },
+          {
+            id: 'reports',
+            index: '04',
+            title: 'Financial Reports',
+            summary: 'Open reports that already include the transaction you just made.',
+            image: 'images/previews/mumtaz-accounting-reports.webp',
+            steps: [
+              { title: 'Open "Laporan"', desc: 'Choose "Buku Besar" (ledger), "Laba Rugi" (profit and loss), "Arus Kas" (cash flow), or "Neraca" (balance sheet).' },
+              { title: 'Change the Period', desc: 'Click "Filter" to pick other dates, or "Cetak" to print the report.' }
+            ]
+          },
+          {
+            id: 'fund-requests',
+            index: '05',
+            title: 'Fund Requests',
+            summary: 'Follow a request from approval to settlement.',
+            image: 'images/previews/mumtaz-accounting-submission.webp',
+            steps: [
+              { title: 'Approve a Request', desc: 'Open "Submission" and click "Setuju" twice on a waiting request, first as the treasurer and then as the principal.' },
+              { title: 'Pay the Advance', desc: 'Click "Uang Muka" and enter the date and amount.' },
+              { title: 'Settle It', desc: 'Click "Realisasi", add what was spent, then click "Final" to post the expense.' }
+            ]
+          }
+        ]
       }
     ];
 
     // Categories without a project are hidden until one is added.
-    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'IoT', 'Blog', 'Other Projects']
+    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'Finance', 'IoT', 'Blog', 'Other Projects']
       .filter(cat => cat === 'All' || PROJECTS.some(p => p.category === cat));
 
     // ==========================================
