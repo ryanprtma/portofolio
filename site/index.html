@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RYAN.DEV — Fullstack & Backend Developer</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F6F1',
+            ink: '#111111',
+            accent: '#F2542D',
+            'accent-hover': '#D9431F',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base Editorial Styling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F8F6F1;
+      color: #111111;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F8F6F1;
+      color: #111111;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tactile brutalist/editorial button hover shift */
+    .btn-editorial {
+      border: 1.5px solid #111111;
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-editorial:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0px #111111;
+    }
+    .btn-editorial:active {
+      transform: translate(0px, 0px);
+      box-shadow: 0px 0px 0px #111111;
+    }
+
+    /* Subtle card lift on hover */
+    .card-editorial {
+      border: 1.5px solid #111111;
+      background-color: #FFFFFF;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .card-editorial:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #111111;
+    }
+
+    /* Crisp link underline animation */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: #F2542D;
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* Subtle fade-in for SPA view transitions */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast notification */
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-animate {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+
+    /* Auto-slider preview frame */
+    .preview-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(10px);
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .preview-slide.is-active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .slider-progress-bar {
+      height: 2px;
+      background-color: #F2542D;
+      width: 0%;
+      transition: width 3.2s linear;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F1;
+      border-left: 1px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #111111;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F2542D;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent selection:text-white">
+
+  <!-- Editorial Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-[1.5px] border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Name -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-3 h-3 bg-accent border border-ink inline-block transition-transform duration-200 group-hover:rotate-45"></span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-ink">RYAN<span class="text-accent">.DEV</span></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+        <button onclick="navigateTo('home', 'work')" class="link-underline text-ink hover:text-accent transition-colors">Work</button>
+        <button onclick="navigateTo('home', 'stack')" class="link-underline text-ink hover:text-accent transition-colors">Tech Stack</button>
+        <button onclick="navigateTo('detail', 'gudangku')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
+      </nav>
+
+      <!-- Availability Badge -->
+      <div class="flex items-center gap-2 border-[1.5px] border-ink bg-white px-3 py-1 rounded-sm font-mono text-[11px] sm:text-xs font-medium uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        <span class="hidden sm:inline">Available for Work</span>
+        <span class="sm:hidden">Available</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Content Container -->
+  <main id="app" class="flex-grow w-full"></main>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t-[1.5px] border-ink bg-white mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-extrabold text-lg tracking-tight">RYAN APRATAMA</div>
+        <p class="font-mono text-xs text-ink/70 mt-1">Fullstack & Backend Developer</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>
+        <span class="text-ink/30">/</span>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn</a>
+        <span class="text-ink/30">/</span>
+        <button onclick="copyText('ryan.apratama@example.com', 'Email copied to clipboard')" class="link-underline text-accent">ryan.apratama@example.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // ==========================================
+    // 1. DATA STORE: PROJECTS, TECH STACK, GUIDES
+    // ==========================================
+    const TECH_STACK = [
+      { name: 'Node.js', category: 'Backend Runtime', note: 'Event-driven REST APIs & services' },
+      { name: 'Next.js', category: 'Fullstack Framework', note: 'SSR, App Router & performance' },
+      { name: 'React.js', category: 'Frontend Library', note: 'Modular state-driven UI systems' },
+      { name: 'Laravel', category: 'PHP Framework', note: 'Enterprise MVC & accounting apps' },
+      { name: 'REST APIs', category: 'Architecture', note: 'Contract-first, clean JSON endpoints' },
+      { name: 'GitHub', category: 'Version Control', note: 'CI workflows & structured reviews' },
+      { name: 'Postman', category: 'API Testing', note: 'Automated collections & docs' },
+      { name: 'Figma', category: 'UI Architecture', note: 'Design tokens & wireframing' },
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'gudangku',
+        index: '01',
+        category: 'SASS',
+        title: 'GudangKu',
+        subtitle: 'Warehouse Shipment Tracker',
+        year: '2025',
+        role: 'Fullstack & Backend Developer',
+        shortDesc: 'End-to-end warehouse shipment tracking platform designed to eliminate blind spots in outbound dispatch, barcode verification, and delivery status updates.',
+        problem: 'Manual spreadsheets caused delayed shipment confirmations, misplaced manifests, and zero real-time visibility between warehouse staff and operations managers.',
+        solution: 'Built a structured web application with strict status state-machines (Pending → Packed → In Transit → Delivered), role-based access, and instant search filtering.',
+        tags: ['Node.js', 'Next.js', 'REST APIs', 'PostgreSQL'],
+        techBreakdown: [
+          { name: 'Node.js & Express', role: 'REST API Layer', rationale: 'Fast non-blocking I/O for concurrent barcode scan updates and manifest generation.' },
+          { name: 'Next.js (React)', role: 'Operations UI', rationale: 'Fast page transitions with server-rendered shipment tables for instant load times.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Strict ACID transactions ensuring shipment status logs never go out of sync.' },
+          { name: 'Postman', role: 'QA & Docs', rationale: 'Full endpoint contract verification before frontend integration.' }
+        ],
+        highlights: [
+          'Deterministic shipment lifecycle with full audit timestamp logs.',
+          'Role-based dashboards separating Warehouse Staff and Dispatch Admins.',
+          'Zero-latency multi-filter search across AWB numbers, routes, and statuses.',
+          'Printable dispatch manifests generated cleanly from browser views.'
+        ],
+        demo: {
+          url: 'https://demo-gudangku.ryan.dev',
+          email: 'admin@gudangku.demo',
+          password: 'DemoUser2025!',
+          roleLabel: 'Operations Admin (Read/Write Sandbox)'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'How to sign in using the public demo account and explore the sandbox environment safely.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Open the Login Portal', desc: 'Navigate to the GudangKu demo portal link below or click the Login button on the landing bar.' },
+              { title: 'Use the Demo Credentials', desc: 'Copy the pre-configured Operations Admin email and password from the credentials box below. No registration is required.' },
+              { title: 'Enter the Sandbox Dashboard', desc: 'Click "Sign In". You will land on the live overview pre-loaded with 40+ realistic sample shipments that reset every 24 hours.' }
+            ]
+          },
+          {
+            id: 'dashboard',
+            index: '02',
+            title: 'Dashboard Overview & Tracking',
+            summary: 'Reading KPI summary cards, active fleet counts, and identifying delayed shipments.',
+            steps: [
+              { title: 'Inspect the Status Strip', desc: 'The top row displays live counts for Pending, Packed, In Transit, and Delivered packages.' },
+              { title: 'Spot Delayed Items', desc: 'Shipments sitting in "Pending" for over 24 hours are automatically flagged with an orange border marker for priority attention.' },
+              { title: 'Open the Timeline Drawer', desc: 'Click any shipment row to slide open the detailed tracking history with timestamps and assigned handler names.' }
+            ]
+          },
+          {
+            id: 'create-shipment',
+            index: '03',
+            title: 'Creating & Updating Shipments',
+            summary: 'Registering new outbound packages and advancing their delivery status.',
+            steps: [
+              { title: 'Click "+ New Shipment"', desc: 'Located at the top right of the dashboard. A clean form modal will appear.' },
+              { title: 'Fill Route & Manifest Details', desc: 'Enter recipient name, destination warehouse code, package weight, and priority tier.' },
+              { title: 'Advance Lifecycle Status', desc: 'Once saved, use the inline status dropdown to move the item from Pending to Packed or In Transit.' }
+            ]
+          },
+          {
+            id: 'reports',
+            index: '04',
+            title: 'Reports & Status Filters',
+            summary: 'Filtering historical dispatch data and exporting clean summary tables.',
+            steps: [
+              { title: 'Apply Multi-Criteria Filters', desc: 'Combine date range selectors with status pills to narrow down daily or weekly outbound volume.' },
+              { title: 'Search by AWB or Recipient', desc: 'The instant search bar queries shipment IDs and destination codes without reloading the page.' },
+              { title: 'Export Summary CSV', desc: 'Click "Export CSV" to download a formatted spreadsheet ready for accounting or client reporting.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'rapbs',
+        index: '02',
+        category: 'SASS',
+        title: 'RAPBS System',
+        subtitle: 'School Budget & Financial Management Module',
+        year: '2025',
+        role: 'Backend & Fullstack Developer',
+        shortDesc: 'Structured annual school budgeting and expenditure tracking module featuring multi-level approval workflows and real-time variance reporting.',
+        problem: 'Annual school budget planning (RAPBS) relied on fragmented Excel files across departments, making approval tracking and budget-vs-actual comparisons error-prone.',
+        solution: 'Engineered a Laravel-based financial module with strict chart-of-accounts mapping, automated balance calculations, and printable approval sheets.',
+        tags: ['Laravel', 'React.js', 'REST APIs', 'MySQL'],
+        techBreakdown: [
+          { name: 'Laravel', role: 'Core Backend', rationale: 'Robust validation, Eloquent ORM relationships, and secure role-permission middleware.' },
+          { name: 'MySQL', role: 'Financial Storage', rationale: 'Reliable decimal precision storage for currency values and audit history tables.' },
+          { name: 'React.js', role: 'Interactive Grid', rationale: 'Instant client-side calculation feedback while filling quarterly budget line items.' },
+          { name: 'GitHub', role: 'Version Control', rationale: 'Branch-protected deployments ensuring zero downtime during budget submission weeks.' }
+        ],
+        highlights: [
+          'Multi-tier approval chain: Department Head → Treasurer → Principal.',
+          'Automatic budget ceiling enforcement to prevent over-allocation.',
+          'Real-time variance indicators comparing Planned vs. Realized funds.',
+          'Clean audit trail capturing every revision with actor and timestamp.'
+        ],
+        demo: {
+          url: 'https://demo-rapbs.ryan.dev',
+          email: 'bendahara@rapbs.demo',
+          password: 'SchoolBudget#25',
+          roleLabel: 'School Treasurer (Sandbox Mode)'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Access the RAPBS financial sandbox with pre-loaded school budget periods.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Navigate to RAPBS Demo', desc: 'Open the demo portal using the link below.' },
+              { title: 'Authenticate as Treasurer', desc: 'Copy the demo Treasurer email and password to unlock budget drafting and approval views.' },
+              { title: 'Select Fiscal Year 2025/2026', desc: 'After signing in, confirm the active fiscal year in the top header dropdown.' }
+            ]
+          },
+          {
+            id: 'drafting',
+            index: '02',
+            title: 'Budget Drafting & Line Items',
+            summary: 'How to create annual budget categories and allocate quarterly funds.',
+            steps: [
+              { title: 'Choose a Budget Category', desc: 'Select Operational, Infrastructure, or Academic programs from the sidebar index.' },
+              { title: 'Add Line Item Details', desc: 'Specify unit price, quantity, and target quarter. The subtotal calculates automatically.' },
+              { title: 'Submit for Review', desc: 'Once all items match the allocated ceiling, click "Submit Draft" to lock and forward it to the Principal.' }
+            ]
+          },
+          {
+            id: 'approvals',
+            index: '03',
+            title: 'Approval Workflow',
+            summary: 'Reviewing submitted budgets, adding revision notes, and signing off.',
+            steps: [
+              { title: 'Open Pending Queue', desc: 'The Approvals tab lists all drafts waiting for sign-off.' },
+              { title: 'Inspect Line Variance', desc: 'Compare requested amounts against the previous fiscal year right inside the review panel.' },
+              { title: 'Approve or Request Revision', desc: 'Use the crisp action buttons at the bottom. Revision requests require a short comment.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'atlas-orion',
+        index: '03',
+        category: 'Other Projects',
+        title: 'ATLAS & ORION',
+        subtitle: 'Internal Systems & Accounting Dashboard Suite',
+        year: '2024',
+        role: 'Backend Developer',
+        shortDesc: 'Unified internal operational suite pairing ATLAS (asset & user administration) with ORION (double-entry accounting & financial dashboard).',
+        problem: 'Two separate legacy tools required duplicate data entry for vendors, invoices, and internal assets, causing reporting mismatches at month-end.',
+        solution: 'Designed clean shared REST APIs connecting ATLAS and ORION under one authentication umbrella with consistent editorial reporting dashboards.',
+        tags: ['Node.js', 'REST APIs', 'React.js', 'Postman'],
+        techBreakdown: [
+          { name: 'Node.js', role: 'API Gateway', rationale: 'Centralized service layer unifying ATLAS and ORION data contracts.' },
+          { name: 'React.js', role: 'Dashboard UI', rationale: 'High-contrast financial tables and clean summary cards built for long sessions.' },
+          { name: 'REST APIs', role: 'Integration', rationale: 'Idempotent endpoints protecting financial journal entries from duplicate writes.' },
+          { name: 'Postman', role: 'API Spec', rationale: 'Shared team workspace with environment variables for staging and production.' }
+        ],
+        highlights: [
+          'Single Sign-On (SSO) style session sharing between ATLAS and ORION.',
+          'Balanced double-entry validation rejecting unbalanced journal entries.',
+          'Fast keyboard-friendly table navigation for accounting operators.',
+          'Automated monthly closing checklist and balance snapshot exports.'
+        ],
+        demo: {
+          url: 'https://demo-atlas.ryan.dev',
+          email: 'finance@atlas-orion.demo',
+          password: 'OrionSuite!24',
+          roleLabel: 'Finance Analyst (Demo Sandbox)'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Sign in to the unified ATLAS & ORION dashboard suite using the demo analyst account.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Open Unified Login', desc: 'Visit the ATLAS & ORION portal link provided below.' },
+              { title: 'Copy Demo Credentials', desc: 'Use the Finance Analyst email and password to authenticate both modules in one click.' },
+              { title: 'Switch Between Modules', desc: 'Use the top switcher pill to toggle seamlessly between ATLAS (Operations) and ORION (Accounting).' }
+            ]
+          },
+          {
+            id: 'journal',
+            index: '02',
+            title: 'ORION Journal Entries',
+            summary: 'Creating balanced debit/credit entries and inspecting the general ledger.',
+            steps: [
+              { title: 'Click "New Journal Entry"', desc: 'Enter transaction date, reference code, and brief description.' },
+              { title: 'Balance Debit & Credit', desc: 'The live footer ensures Debit equals Credit before the Save button becomes active.' },
+              { title: 'Verify in Ledger', desc: 'Approved entries appear instantly inside the General Ledger table.' }
+            ]
+          },
+          {
+            id: 'assets',
+            index: '03',
+            title: 'ATLAS Asset Directory',
+            summary: 'Managing internal hardware, software licenses, and department assignments.',
+            steps: [
+              { title: 'Filter by Department', desc: 'View assigned assets across Engineering, Finance, and Operations teams.' },
+              { title: 'Update Assignment Status', desc: 'Mark items as Active, In Maintenance, or Retired with full audit notes.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'edu-evolved',
+        index: '04',
+        category: 'Other Projects',
+        title: 'Edu Evolved',
+        subtitle: 'Educational Web Application Platform',
+        year: '2024',
+        role: 'Fullstack Developer',
+        shortDesc: 'Focused learning management web app built for structured course progression, assignment submissions, and clear student progress tracking.',
+        problem: 'Existing LMS tools felt bloated and distracting, slowing down both instructors uploading materials and students tracking weekly deadlines.',
+        solution: 'Crafted a minimal, distraction-free editorial LMS prioritizing fast reading typography, clear module progress bars, and simple grading workflows.',
+        tags: ['Next.js', 'React.js', 'Node.js', 'Figma'],
+        techBreakdown: [
+          { name: 'Next.js', role: 'Fullstack Web', rationale: 'Fast static lesson delivery combined with dynamic API routes for submissions.' },
+          { name: 'React.js', role: 'UI Components', rationale: 'Accessible lesson readers, quiz cards, and progress trackers.' },
+          { name: 'Node.js', role: 'Backend Logic', rationale: 'Handles assignment uploads, grading calculations, and notifications.' },
+          { name: 'Figma', role: 'Design System', rationale: 'Created strict spacing and typographic scales before writing code.' }
+        ],
+        highlights: [
+          'Zero-clutter reading mode for course notes and code exercises.',
+          'Visual progress index showing completed vs. upcoming modules.',
+          'Streamlined instructor grading queue with inline feedback.',
+          'Mobile-first responsive layout for students learning on phones.'
+        ],
+        demo: {
+          url: 'https://demo-eduevolved.ryan.dev',
+          email: 'student@eduevolved.demo',
+          password: 'LearnFast2024',
+          roleLabel: 'Demo Student Account'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Explore Edu Evolved as a student with pre-enrolled web development courses.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Go to Student Portal', desc: 'Open the Edu Evolved demo link below.' },
+              { title: 'Paste Demo Account', desc: 'Sign in using the Student email and password from the credentials card.' },
+              { title: 'Open Your Active Course', desc: 'Select "Backend Fundamentals" from your enrolled dashboard.' }
+            ]
+          },
+          {
+            id: 'courses',
+            index: '02',
+            title: 'Course Reader & Progress',
+            summary: 'Navigating lessons, reading notes, and marking modules complete.',
+            steps: [
+              { title: 'Browse the Module Index', desc: 'Every course breaks lessons into crisp numbered chapters on the left panel.' },
+              { title: 'Mark as Complete', desc: 'Click the completion button at the bottom of each lesson to update your overall course progress.' }
+            ]
+          },
+          {
+            id: 'assignments',
+            index: '03',
+            title: 'Submitting Assignments',
+            summary: 'Uploading project links or notes and viewing instructor feedback.',
+            steps: [
+              { title: 'Open Assignment Tab', desc: 'Check upcoming deadlines highlighted with clear date badges.' },
+              { title: 'Submit Repository Link', desc: 'Paste your GitHub URL and click Submit. Status immediately shifts to "Submitted".' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cs-agent-ai',
+        index: '05',
+        category: 'AI - Agent',
+        title: 'OpsBot AI Agent',
+        subtitle: 'Automated Support & SQL Query Agent',
+        year: '2026',
+        role: 'AI & Backend Engineer',
+        shortDesc: 'Autonomous tool-calling AI agent that resolves Tier-1 customer tickets, queries internal PostgreSQL reports safely, and escalates edge cases to Slack.',
+        problem: 'Support engineers spent hours answering repetitive order-status questions and writing routine read-only SQL queries for operations managers.',
+        solution: 'Built a guardrailed Node.js agent loop with structured JSON tool calls, read-only database views, and instant citation logs for every automated reply.',
+        tags: ['Node.js', 'LLM APIs', 'PostgreSQL', 'REST APIs'],
+        techBreakdown: [
+          { name: 'Node.js', role: 'Agent Orchestrator', rationale: 'Manages multi-step tool execution, timeouts, and retry queues cleanly.' },
+          { name: 'PostgreSQL', role: 'Read-Only Views', rationale: 'Restricts AI-generated queries to safe, audited reporting views.' },
+          { name: 'React.js', role: 'Audit Console', rationale: 'Displays every reasoning step and tool payload for human review.' },
+          { name: 'Postman', role: 'Webhook QA', rationale: 'Verifies Slack and ticketing webhook contracts under load.' }
+        ],
+        highlights: [
+          'Deterministic JSON schema validation before executing any tool call.',
+          'Human-in-the-loop approval toggle for sensitive refund requests.',
+          'Full trace logs showing prompt, tool call, latency, and token usage.'
+        ],
+        demo: {
+          url: 'https://demo-opsbot.ryan.dev',
+          email: 'reviewer@opsbot.demo',
+          password: 'AgentDemo2026!',
+          roleLabel: 'Agent Reviewer (Sandbox)'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Sign in to test the OpsBot sandbox conversation and inspect tool traces.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Open OpsBot Console', desc: 'Visit the sandbox link below using your browser.' },
+              { title: 'Sign In as Reviewer', desc: 'Copy the Reviewer email and password to unlock the live agent chat and trace inspector.' },
+              { title: 'Run a Sample Prompt', desc: 'Try asking: "Show me delayed shipments from Jakarta warehouse this week."' }
+            ]
+          },
+          {
+            id: 'traces',
+            index: '02',
+            title: 'Inspecting Tool Traces',
+            summary: 'Audit every SQL query and API call made by the agent.',
+            steps: [
+              { title: 'Select Any Reply', desc: 'Click the "View Trace" badge beneath an agent message.' },
+              { title: 'Review Parameters', desc: 'Inspect the exact read-only query, row count, and execution time in milliseconds.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'smart-greenhouse',
+        index: '06',
+        category: 'IoT',
+        title: 'AgroNode Telemetry',
+        subtitle: 'IoT Greenhouse Sensor Dashboard',
+        year: '2025',
+        role: 'IoT & Fullstack Developer',
+        shortDesc: 'Real-time temperature, humidity, and soil moisture telemetry dashboard fed by ESP32 nodes over MQTT with automated threshold alerts.',
+        problem: 'Manual greenhouse checks missed sudden midday heat spikes, leading to inconsistent crop hydration and wasted irrigation water.',
+        solution: 'Paired lightweight ESP32 firmware with an MQTT-to-REST ingestion pipeline and a crisp web dashboard featuring live alert rules.',
+        tags: ['ESP32', 'MQTT', 'Node.js', 'React.js'],
+        techBreakdown: [
+          { name: 'Node.js', role: 'MQTT Bridge', rationale: 'Subscribes to device topics and persists time-series readings reliably.' },
+          { name: 'React.js', role: 'Live Dashboard', rationale: 'Clear high-contrast telemetry cards readable on mobile in bright sunlight.' },
+          { name: 'REST APIs', role: 'Rule Engine', rationale: 'Configures per-zone moisture thresholds and notification webhooks.' },
+          { name: 'PostgreSQL', role: 'History Store', rationale: 'Retains 90-day hourly rollups for seasonal comparison.' }
+        ],
+        highlights: [
+          'Low-power ESP32 polling with automatic reconnect and local buffering.',
+          'Instant orange alert banners when humidity or soil moisture drifts out of range.',
+          'Per-zone device health badges showing last heartbeat timestamp.'
+        ],
+        demo: {
+          url: 'https://demo-agronode.ryan.dev',
+          email: 'operator@agronode.demo',
+          password: 'IoTMonitor#25',
+          roleLabel: 'Farm Operator (Live Simulated Feed)'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Monitor simulated live greenhouse nodes with pre-configured alert rules.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Open AgroNode Portal', desc: 'Navigate to the telemetry demo URL below.' },
+              { title: 'Authenticate as Operator', desc: 'Use the provided Operator credentials to access all greenhouse zones.' },
+              { title: 'Check Live Heartbeats', desc: 'Verify the active ESP32 status indicators updating in the top strip.' }
+            ]
+          },
+          {
+            id: 'alerts',
+            index: '02',
+            title: 'Threshold Alert Rules',
+            summary: 'Adjust moisture and temperature limits per sensor node.',
+            steps: [
+              { title: 'Open Zone Settings', desc: 'Click any greenhouse zone card and switch to the Thresholds tab.' },
+              { title: 'Save New Range', desc: 'Set minimum soil moisture % and click Save to immediately update alert triggers.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'dev-journal',
+        index: '07',
+        category: 'Blog',
+        title: 'Ryan Notes',
+        subtitle: 'Engineering Blog & Architecture Write-ups',
+        year: '2026',
+        role: 'Author & Developer',
+        shortDesc: 'Minimal editorial engineering blog covering REST API design patterns, PostgreSQL indexing trade-offs, and practical lessons from shipping internal tools.',
+        problem: 'Technical notes and post-mortems were scattered across private docs and chats, making them hard to reference or share with teammates.',
+        solution: 'Built a fast static-first publishing workflow with clean reading typography, tag filtering, and zero-clutter code blocks.',
+        tags: ['Next.js', 'Markdown', 'Tailwind', 'Figma'],
+        techBreakdown: [
+          { name: 'Next.js', role: 'Static Publishing', rationale: 'Instant page loads with clean SEO metadata and OpenGraph previews.' },
+          { name: 'Figma', role: 'Reading Layout', rationale: 'Tuned line-height, measure, and contrast for comfortable long-form reading.' },
+          { name: 'GitHub', role: 'Content Workflow', rationale: 'Every article is versioned as Markdown with pull-request proofreading.' }
+        ],
+        highlights: [
+          'Distraction-free editorial layout with crisp monospace code blocks.',
+          'Instant topic filtering across Backend, Databases, and System Design.',
+          'Estimated reading time and section anchor links on every post.'
+        ],
+        demo: {
+          url: 'https://notes.ryan.dev',
+          email: 'reader@notes.ryan.dev',
+          password: 'PublicNoLogin!',
+          roleLabel: 'Public Reader (Open Access)'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Access & Reading Mode',
+            summary: 'Browse all published engineering notes directly—no account required.',
+            isDemoLogin: true,
+            steps: [
+              { title: 'Open Ryan Notes', desc: 'Visit the public blog link below.' },
+              { title: 'Filter by Topic', desc: 'Click any category tag to jump straight to Backend, IoT, or AI notes.' },
+              { title: 'Copy Code Snippets', desc: 'Use the crisp Copy button on any code block inside an article.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const PROJECT_CATEGORIES = ['All', 'AI - Agent', 'SASS', 'IoT', 'Blog', 'Other Projects'];
+
+    // ==========================================
+    // 2. STATE, SLIDER CONTROLLER & CLIENT-SIDE ROUTER
+    // ==========================================
+    let currentState = {
+      view: 'home', // 'home' | 'detail' | 'howto'
+      projectId: 'gudangku',
+      featureId: 'dashboard',
+      selectedCategory: 'All',
+    };
+
+    // Track active slide index and hover pause state per project card
+    const sliderState = {};
+    let sliderIntervals = [];
+
+    function clearAllSliders() {
+      sliderIntervals.forEach(id => clearInterval(id));
+      sliderIntervals = [];
+    }
+
+    function getSliderSlides(project) {
+      const docFeatures = getDocFeatures(project);
+      if (docFeatures.length > 0) {
+        return docFeatures.map(f => ({
+          id: f.id,
+          title: f.title,
+          summary: f.summary,
+          isFeature: true,
+        }));
+      }
+      // Fallback to highlights if project has no separate doc features
+      return project.highlights.slice(0, 3).map((h, i) => ({
+        id: null,
+        title: `Service Module ${String(i + 1).padStart(2, '0')}`,
+        summary: h,
+        isFeature: false,
+      }));
+    }
+
+    function setCardSlide(projectId, nextIndex) {
+      const container = document.getElementById(`slider-${projectId}`);
+      if (!container) return;
+      const slides = container.querySelectorAll('.preview-slide');
+      const dots = container.querySelectorAll('.slider-dot');
+      const counter = document.getElementById(`slider-counter-${projectId}`);
+      const total = slides.length;
+      if (total === 0) return;
+
+      const idx = ((nextIndex % total) + total) % total;
+      if (!sliderState[projectId]) sliderState[projectId] = { index: 0, paused: false };
+      sliderState[projectId].index = idx;
+
+      slides.forEach((el, i) => {
+        el.classList.toggle('is-active', i === idx);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-accent', i === idx);
+        dot.classList.toggle('w-5', i === idx);
+        dot.classList.toggle('bg-ink/25', i !== idx);
+        dot.classList.toggle('w-2', i !== idx);
+      });
+      if (counter) {
+        counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+    }
+
+    function stepCardSlide(projectId, delta) {
+      const current = sliderState[projectId] ? sliderState[projectId].index : 0;
+      setCardSlide(projectId, current + delta);
+    }
+
+    function pauseCardSlider(projectId, isPaused) {
+      if (!sliderState[projectId]) sliderState[projectId] = { index: 0, paused: false };
+      sliderState[projectId].paused = isPaused;
+    }
+
+    function initCardSliders() {
+      clearAllSliders();
+      const filtered = currentState.selectedCategory === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === currentState.selectedCategory);
+
+      filtered.forEach(project => {
+        const slides = getSliderSlides(project);
+        if (slides.length <= 1) return;
+        if (!sliderState[project.id]) sliderState[project.id] = { index: 0, paused: false };
+
+        const timerId = setInterval(() => {
+          if (currentState.view !== 'home') return;
+          if (sliderState[project.id] && sliderState[project.id].paused) return;
+          stepCardSlide(project.id, 1);
+        }, 3200);
+        sliderIntervals.push(timerId);
+      });
+    }
+
+    function getDocFeatures(project) {
+      return (project.features || []).filter(f => !f.isDemoLogin);
+    }
+
+    function navigateTo(view, projectId = null, featureId = null) {
+      currentState.view = view;
+      if (projectId) currentState.projectId = projectId;
+      if (featureId) {
+        currentState.featureId = featureId;
+      } else if (view === 'howto' && projectId) {
+        const proj = PROJECTS.find(p => p.id === projectId) || PROJECTS[0];
+        const docs = getDocFeatures(proj);
+        currentState.featureId = docs[0] ? docs[0].id : (proj.features[0]?.id || 'dashboard');
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'home' && projectId) {
+        setTimeout(() => {
+          const el = document.getElementById(projectId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      }
+    }
+
+    function setCategory(category) {
+      currentState.selectedCategory = category;
+      render();
+    }
+
+    function copyText(text, message = 'Copied to clipboard') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('Failed to copy');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast-animate bg-ink text-white border-[1.5px] border-accent px-4 py-2.5 font-mono text-xs shadow-[4px_4px_0px_#F2542D] pointer-events-auto';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => toast.remove(), 200);
+      }, 2400);
+    }
+
+    function renderHomepage() {
+      const stackHtml = TECH_STACK.map(item => `
+        <div class="bg-white border-[1.5px] border-ink p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-base text-ink">${item.name}</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-accent mt-0.5">${item.category}</div>
+          </div>
+          <p class="text-xs text-ink/75 mt-3 leading-relaxed">${item.note}</p>
+        </div>
+      `).join('');
+
+      const filteredProjects = currentState.selectedCategory === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === currentState.selectedCategory);
+
+      const categoryTabsHtml = PROJECT_CATEGORIES.map(cat => {
+        const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter(p => p.category === cat).length;
+        const isActive = currentState.selectedCategory === cat;
+        return `
+          <button
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="setCategory('${cat}')"
+            class="btn-editorial px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 ${
+              isActive ? 'bg-ink text-white shadow-[3px_3px_0px_#F2542D]' : 'bg-white text-ink hover:bg-cream'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.5 text-[10px] ${isActive ? 'bg-accent text-white' : 'bg-cream text-ink/70 border border-ink/20'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      const projectCardsHtml = filteredProjects.map(project => {
+        const slides = getSliderSlides(project);
+        const totalSlides = slides.length;
+
+        const slidesMarkup = slides.map((slide, sIdx) => {
+          const targetAction = slide.isFeature && slide.id
+            ? `navigateTo('howto', '${project.id}', '${slide.id}')`
+            : `navigateTo('detail', '${project.id}')`;
+
+          return `
+            <div class="preview-slide ${sIdx === 0 ? 'is-active' : ''} p-3.5 sm:p-4 flex flex-col justify-between bg-cream">
+              <!-- Minimal Wireframe Header -->
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-ink/15">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink/30"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink/15"></span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-ink/60 ml-1">${project.id} / ${slide.isFeature ? 'page' : 'service'}</span>
+                </div>
+                <span class="font-mono text-[10px] text-ink/50">LIVE SPEC</span>
+              </div>
+
+              <!-- Editorial UI Wireframe Body -->
+              <div class="my-auto py-2.5 grid grid-cols-12 gap-2.5 items-center">
+                <div class="col-span-4 bg-white border border-ink/20 p-2 flex flex-col gap-1.5">
+                  <div class="h-1.5 w-3/4 bg-ink"></div>
+                  <div class="h-1.5 w-1/2 bg-accent/80"></div>
+                  <div class="h-1 w-full bg-ink/15 mt-1"></div>
+                  <div class="h-1 w-5/6 bg-ink/15"></div>
+                </div>
+                <div class="col-span-8 flex flex-col gap-1.5">
+                  <button onclick="${targetAction}" class="text-left group/slide focus:outline-none">
+                    <div class="font-bold text-sm text-ink group-hover/slide:text-accent transition-colors leading-snug line-clamp-1">
+                      ${slide.title} →
+                    </div>
+                  </button>
+                  <p class="text-[11px] text-ink/70 leading-snug line-clamp-2">${slide.summary}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const dotsMarkup = totalSlides > 1
+          ? slides.map((_, sIdx) => `
+              <button
+                onclick="setCardSlide('${project.id}', ${sIdx})"
+                class="slider-dot h-1.5 transition-all duration-300 border border-ink/30 ${sIdx === 0 ? 'w-5 bg-accent' : 'w-2 bg-ink/25'}"
+                aria-label="Go to slide ${sIdx + 1}"
+              ></button>
+            `).join('')
+          : '';
+
+        return `
+        <article class="card-editorial view-enter p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <!-- Top Row: Index, Category & Year -->
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-ink/15 mb-5">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-2xl font-bold text-accent">${project.index}</span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider border border-ink bg-white px-2 py-0.5 text-ink">${project.category}</span>
+              </div>
+              <span class="font-mono text-xs border border-ink px-2 py-0.5 bg-cream">${project.year}</span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h3 class="text-2xl font-extrabold tracking-tight text-ink">${project.title}</h3>
+            <p class="font-mono text-xs text-ink/70 mt-1 uppercase tracking-wide">${project.subtitle}</p>
+
+            <!-- Short Description -->
+            <p class="text-sm text-ink/80 leading-relaxed mt-4">${project.shortDesc}</p>
+
+            <!-- Auto-Slider Preview of Pages / Services -->
+            <div
+              id="slider-${project.id}"
+              class="mt-5 border-[1.5px] border-ink bg-cream overflow-hidden"
+              onmouseenter="pauseCardSlider('${project.id}', true)"
+              onmouseleave="pauseCardSlider('${project.id}', false)"
+            >
+              <div class="relative h-[136px] sm:h-[128px] w-full">
+                ${slidesMarkup}
+              </div>
+              <!-- Slider Footer Controls -->
+              <div class="border-t border-ink/20 bg-white px-3 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${dotsMarkup}
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="slider-counter-${project.id}" class="font-mono text-[10px] font-bold text-ink/60">01 / ${String(totalSlides).padStart(2, '0')}</span>
+                  ${totalSlides > 1 ? `
+                    <div class="flex items-center border border-ink">
+                      <button onclick="stepCardSlide('${project.id}', -1)" class="px-1.5 py-0.5 font-mono text-[10px] font-bold hover:bg-ink hover:text-white transition-colors" aria-label="Previous slide">‹</button>
+                      <button onclick="stepCardSlide('${project.id}', 1)" class="px-1.5 py-0.5 font-mono text-[10px] font-bold border-l border-ink hover:bg-ink hover:text-white transition-colors" aria-label="Next slide">›</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mt-5">
+              ${project.tags.map(tag => `
+                <span class="font-mono text-[11px] font-medium px-2.5 py-1 bg-cream border border-ink text-ink">${tag}</span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mt-8 pt-5 border-t border-ink/15">
+            <button onclick="navigateTo('detail', '${project.id}')" class="btn-editorial bg-white text-ink px-4 py-2.5 text-sm font-bold flex items-center gap-2">
+              Detail Project
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      `;
+      }).join('');
+
+      return `
+        <div class="view-enter">
+          <!-- HERO SECTION -->
+          <section class="border-b-[1.5px] border-ink bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+              <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-10 md:gap-12">
+                <div class="max-w-3xl">
+                  <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-5 border border-ink bg-white px-3 py-1">
+                    <span>Fullstack & Backend Developer</span>
+                  </div>
+
+                  <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-ink">
+                    Building reliable <span class="text-accent underline decoration-2 underline-offset-4">backend systems</span> & crisp web apps.
+                  </h1>
+
+                  <p class="mt-6 text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl">
+                    Hi, I'm <strong>Ryan Apratama</strong>. I architect scalable REST APIs, financial modules, and internal operations dashboards with clean code, high contrast UX, and zero unnecessary bloat.
+                  </p>
+
+                  <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <button onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})" class="btn-editorial bg-ink text-white px-6 py-3 text-sm font-bold">
+                      View Selected Work ↓
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Circular Profile Photo -->
+                <div class="shrink-0 self-start md:self-center">
+                  <div class="relative w-32 h-32 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-full border-[2px] border-ink bg-white p-1.5 shadow-[6px_6px_0px_#F2542D]">
+                    <img
+                      src="https://placehold.co/400x400/111111/F8F6F1?text=RA"
+                      onerror="this.onerror=null;this.src='https://placehold.co/400x400/111111/F8F6F1?text=RA'"
+                      alt="Ryan Apratama Profile Photo"
+                      class="w-full h-full object-cover rounded-full"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TECH STACK SECTION -->
+          <section id="stack" class="border-b-[1.5px] border-ink bg-cream py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                  <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">01 / Capabilities</span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Core Tech Stack</h2>
+                </div>
+                <p class="font-mono text-xs text-ink/70 max-w-xs">Tools I rely on daily for API engineering, web interfaces, and delivery.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${stackHtml}
+              </div>
+            </div>
+          </section>
+
+          <!-- SELECTED PROJECTS SECTION -->
+          <section id="work" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                  <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">02 / Selected Work</span>
+                  <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Featured Projects</h2>
+                </div>
+                <p class="text-sm text-ink/75 max-w-sm">
+                  Each project includes a full architectural breakdown, tech stack rationale, and step-by-step documentation guides.
+                </p>
+              </div>
+
+              <!-- Category Filter Tabs -->
+              <div class="flex flex-wrap items-center gap-2.5 mb-8 pb-6 border-b-[1.5px] border-ink/15" role="tablist" aria-label="Filter projects by category">
+                ${categoryTabsHtml}
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                ${projectCardsHtml}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderDetailPage() {
+      const project = PROJECTS.find(p => p.id === currentState.projectId) || PROJECTS[0];
+      const docFeatures = getDocFeatures(project);
+
+      const techBreakdownHtml = project.techBreakdown.map(t => `
+        <div class="bg-white border-[1.5px] border-ink p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-bold text-base">${t.name}</span>
+            <span class="font-mono text-[11px] bg-cream border border-ink px-2 py-0.5">${t.role}</span>
+          </div>
+          <p class="text-xs text-ink/80 leading-relaxed">${t.rationale}</p>
+        </div>
+      `).join('');
+
+      const highlightsHtml = project.highlights.map((h, i) => `
+        <li class="flex items-start gap-3 py-3 border-b border-ink/15 last:border-b-0">
+          <span class="font-mono text-xs font-bold text-accent mt-0.5">${String(i + 1).padStart(2, '0')}</span>
+          <span class="text-sm text-ink/90 leading-relaxed">${h}</span>
+        </li>
+      `).join('');
+
+      const indexListHtml = docFeatures.map((f, idx) => `
+        <button onclick="navigateTo('howto', '${project.id}', '${f.id}')" class="w-full text-left bg-white border-[1.5px] border-ink p-4 sm:p-5 flex items-center justify-between gap-4 group transition-all hover:bg-ink hover:text-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#F2542D]">
+          <div class="flex items-start sm:items-center gap-4">
+            <span class="font-mono text-lg font-bold text-accent">${String(idx + 1).padStart(2, '0')}</span>
+            <div>
+              <div class="font-bold text-base flex items-center gap-2">
+                ${f.title}
+              </div>
+              <p class="text-xs text-ink/70 group-hover:text-cream/80 mt-0.5">${f.summary}</p>
+            </div>
+          </div>
+          <span class="font-mono text-sm font-bold shrink-0 transition-transform group-hover:translate-x-1">Read →</span>
+        </button>
+      `).join('');
+
+      return `
+        <div class="view-enter max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <!-- Back Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <button onclick="navigateTo('home')" class="btn-editorial bg-white px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2">
+              ← Back to Homepage
+            </button>
+          </div>
+
+          <!-- Editorial Header -->
+          <div class="bg-white border-[1.5px] border-ink p-6 sm:p-10 mb-8">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs mb-4">
+              <span class="text-accent font-bold">PROJECT ${project.index}</span>
+              <span class="text-ink/30">/</span>
+              <span class="border border-ink bg-cream px-2 py-0.5 font-bold uppercase text-[10px]">${project.category}</span>
+              <span class="text-ink/30">/</span>
+              <span>${project.year}</span>
+              <span class="text-ink/30">/</span>
+              <span>${project.role}</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink">${project.title}</h1>
+            <p class="font-mono text-sm text-ink/70 mt-2 uppercase tracking-wide">${project.subtitle}</p>
+            <p class="text-base text-ink/85 leading-relaxed mt-6 max-w-3xl">${project.shortDesc}</p>
+
+            <!-- Problem & Solution Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 pt-8 border-t-[1.5px] border-ink">
+              <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-2">The Problem</div>
+                <p class="text-sm text-ink/80 leading-relaxed">${project.problem}</p>
+              </div>
+              <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-widest text-ink mb-2">The Solution</div>
+                <p class="text-sm text-ink/80 leading-relaxed">${project.solution}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Stack & Highlights -->
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-10">
+            <div class="lg:col-span-3">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink mb-3">Tech Stack Breakdown</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${techBreakdownHtml}
+              </div>
+            </div>
+            <div class="lg:col-span-2">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink mb-3">Architecture & Highlights</h2>
+              <div class="bg-white border-[1.5px] border-ink p-5">
+                <ul>${highlightsHtml}</ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- How to Use Index -->
+          <section class="border-t-[1.5px] border-ink pt-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">Documentation Index</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">How to Use — ${project.title}</h2>
+              </div>
+              <p class="font-mono text-xs text-ink/70">Select any feature below for step-by-step instructions.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              ${indexListHtml}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderHowToPage() {
+      const project = PROJECTS.find(p => p.id === currentState.projectId) || PROJECTS[0];
+      const docFeatures = getDocFeatures(project);
+      const featureIndex = Math.max(0, docFeatures.findIndex(f => f.id === currentState.featureId));
+      const feature = docFeatures[featureIndex] || project.features[0];
+
+      const prevFeature = featureIndex > 0 ? docFeatures[featureIndex - 1] : null;
+      const nextFeature = featureIndex < docFeatures.length - 1 ? docFeatures[featureIndex + 1] : null;
+
+      const sidebarHtml = docFeatures.map((f, idx) => {
+        const isActive = f.id === feature.id;
+        return `
+          <button onclick="navigateTo('howto', '${project.id}', '${f.id}')" class="w-full text-left px-3.5 py-2.5 border-[1.5px] border-ink text-xs sm:text-sm font-semibold flex items-center gap-3 transition-colors ${
+            isActive
+              ? 'bg-accent text-white shadow-[3px_3px_0px_#111111]'
+              : 'bg-white text-ink hover:bg-ink hover:text-white'
+          }">
+            <span class="font-mono text-[11px] ${isActive ? 'text-white' : 'text-accent'}">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="truncate">${f.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const stepsHtml = feature.steps.map((s, idx) => `
+        <div class="bg-white border-[1.5px] border-ink p-5 sm:p-6 flex gap-4 sm:gap-5">
+          <div class="w-9 h-9 shrink-0 bg-cream border-[1.5px] border-ink flex items-center justify-center font-mono font-bold text-sm text-ink">
+            ${String(idx + 1).padStart(2, '0')}
+          </div>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-ink">${s.title}</h3>
+            <p class="text-sm text-ink/80 leading-relaxed mt-1.5">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="view-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+          <!-- Breadcrumbs -->
+          <nav class="flex flex-wrap items-center gap-2 font-mono text-xs mb-8">
+            <button onclick="navigateTo('home')" class="hover:text-accent underline underline-offset-2">Home</button>
+            <span class="text-ink/40">/</span>
+            <button onclick="navigateTo('detail', '${project.id}')" class="hover:text-accent underline underline-offset-2">${project.title}</button>
+            <span class="text-ink/40">/</span>
+            <span class="text-accent font-bold">${feature.title}</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Sidebar Quick-Switcher -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+              <div class="border-b border-ink pb-3 mb-4 flex items-center justify-between">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest">${project.title} Guides</span>
+                <button onclick="navigateTo('detail', '${project.id}')" class="font-mono text-[11px] text-accent hover:underline">Overview →</button>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                ${sidebarHtml}
+              </div>
+            </aside>
+
+            <!-- Main Guide Content -->
+            <div class="lg:col-span-8">
+              <div class="mb-6">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">Feature Guide ${String(featureIndex + 1).padStart(2, '0')}</span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">${feature.title}</h1>
+                <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">${feature.summary}</p>
+              </div>
+
+              <!-- Step-by-Step Blocks -->
+              <div class="mt-8 flex flex-col gap-4">
+                ${stepsHtml}
+              </div>
+
+              <!-- Prev / Next Feature Navigation -->
+              <div class="mt-10 pt-6 border-t-[1.5px] border-ink flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                ${prevFeature ? `
+                  <button onclick="navigateTo('howto', '${project.id}', '${prevFeature.id}')" class="btn-editorial bg-white px-4 py-3 text-left">
+                    <div class="font-mono text-[10px] uppercase text-ink/60">← Previous Feature</div>
+                    <div class="font-bold text-sm mt-0.5">${prevFeature.title}</div>
+                  </button>
+                ` : `<div></div>`}
+
+                ${nextFeature ? `
+                  <button onclick="navigateTo('howto', '${project.id}', '${nextFeature.id}')" class="btn-editorial bg-ink text-white px-4 py-3 text-right">
+                    <div class="font-mono text-[10px] uppercase text-cream/70">Next Feature →</div>
+                    <div class="font-bold text-sm mt-0.5">${nextFeature.title}</div>
+                  </button>
+                ` : `
+                  <button onclick="navigateTo('detail', '${project.id}')" class="btn-editorial bg-accent text-white px-4 py-3 text-right">
+                    <div class="font-mono text-[10px] uppercase text-white/80">Finished Guide</div>
+                    <div class="font-bold text-sm mt-0.5">Back to ${project.title} Overview →</div>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (currentState.view === 'home') {
+        app.innerHTML = renderHomepage();
+        initCardSliders();
+      } else if (currentState.view === 'detail') {
+        clearAllSliders();
+        app.innerHTML = renderDetailPage();
+      } else if (currentState.view === 'howto') {
+        clearAllSliders();
+        app.innerHTML = renderHowToPage();
+      }
+    }
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>

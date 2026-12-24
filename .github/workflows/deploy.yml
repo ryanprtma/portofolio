@@ -1,15 +1,24 @@
 name: Deploy to Netlify
 
+# Push ke main  -> production (15 kredit Netlify per deploy)
+# Pull request  -> preview (tidak memakai kredit deploy)
 on:
   push:
     branches: [main]
+    paths: &site_paths
+      - "site/**"
+      - "netlify.toml"
+      - ".github/workflows/deploy.yml"
   pull_request:
     branches: [main]
+    paths: *site_paths
   workflow_dispatch:
 
 permissions:
   contents: read
+  deployments: write
   pull-requests: write
+  statuses: write
 
 concurrency:
   group: netlify-${{ github.ref }}
@@ -17,20 +26,35 @@ concurrency:
 
 jobs:
   deploy:
+    # Pull request dari fork tidak mendapat secret, jadi dilewati.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check site files
-        run: test -f index.html
+        run: test -s site/index.html
+
+      - name: Check Netlify secrets
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          for name in NETLIFY_AUTH_TOKEN NETLIFY_SITE_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name belum diisi. Lihat docs/DEPLOY.md."
+              exit 1
+            fi
+          done
 
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v3
+        uses: nwtgck/actions-netlify@4cbaf4c08f1a7bfa537d6113472ef4424e4eb654 # v3
         with:
-          publish-dir: "."
+          publish-dir: "./site"
           production-branch: main
-          production-deploy: ${{ github.event_name != 'pull_request' }}
+          production-deploy: ${{ github.ref == 'refs/heads/main' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           deploy-message: "Deploy from GitHub Actions (${{ github.sha }})"
           enable-pull-request-comment: true
