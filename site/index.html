@@ -651,11 +651,247 @@
             ]
           }
         ]
+      },
+      {
+        id: 'atlas',
+        index: '06',
+        category: 'Geospatial',
+        title: 'Atlas',
+        subtitle: 'Operations & Location Monitoring Dashboard',
+        year: '2025',
+        role: 'Frontend Developer',
+        shortDesc: 'Web dashboard for operations teams. It brings phone activity, movement history, and team findings together, so one operation can be followed from a single place.',
+        problem: 'Calls, data usage, and locations usually sit in separate tables, which makes one timeline hard to follow.',
+        solution: 'A single workspace with a dashboard, a page for each target, and an operation page where the team records its findings.',
+        tags: ['Next.js', 'React.js', 'TypeScript', 'Leaflet'],
+        techBreakdown: [
+          { name: 'Next.js 14', role: 'Web App', rationale: 'App Router with protected routes and typed services.' },
+          { name: 'Leaflet', role: 'Maps', rationale: 'Draws visited places, routes, heatmaps, and geofences.' },
+          { name: 'TanStack Query', role: 'Server State', rationale: 'Caches requests and refreshes lists after a change.' },
+          { name: 'Recharts', role: 'Charts', rationale: 'Shows calls, data usage, and daily activity.' }
+        ],
+        highlights: [
+          'Location page with visit order, routes, and a heatmap switch.',
+          'Operation Center with collaborators, status, and findings.',
+          'Export to XLSX and PDF.'
+        ],
+        demo: {
+          url: 'https://atlas-demo-ryanprtma.vercel.app/login',
+          username: 'demo@atlas.example.com',
+          password: 'demo',
+          roleLabel: 'Demo Admin',
+          note: 'Frontend demo with sample data that runs in your browser. All people, numbers, and movements are fictional, and a page reload restores the original data.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter with the demo account in two clicks.',
+            image: 'images/previews/atlas-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Click "Fill it in"', desc: 'The demo email and password are filled in for you. Then click "Confirm".' }
+            ]
+          },
+          {
+            id: 'dashboard',
+            index: '02',
+            title: 'Reading the Dashboard',
+            summary: 'See what is being tracked and which operations are open.',
+            image: 'images/previews/atlas-dashboard.webp',
+            steps: [
+              { title: 'Check the Totals', desc: 'The cards at the top count targets, active tracking, and operations.' },
+              { title: 'Open an Item', desc: 'Click a row under "List of Tracking" or "Operation Management" to see its details.' }
+            ]
+          },
+          {
+            id: 'operation',
+            index: '03',
+            title: 'Working on an Operation',
+            summary: 'Record findings with the team.',
+            image: 'images/previews/atlas-operation.webp',
+            steps: [
+              { title: 'Open Operation Center', desc: 'Choose the third icon in the left sidebar, then open "Operation Aurora".' },
+              { title: 'Add a Finding', desc: 'Type a note in the "Findings" tab and click "Publish".' },
+              { title: 'Compare Targets', desc: 'Open the "Overview" tab for calls, locations, and data usage between targets.' }
+            ]
+          },
+          {
+            id: 'location',
+            index: '04',
+            title: 'Following a Location History',
+            summary: 'See the places a fictional target visited.',
+            image: 'images/previews/atlas-location.webp',
+            steps: [
+              { title: 'Open a Target', desc: 'Search for 6280070541744 in the search bar at the top.' },
+              { title: 'Expand the Location Card', desc: 'Click the expand icon on the "Location" card.' },
+              { title: 'Read the Map', desc: 'Numbers show the order of visits. Turn on "Show Heat Map" to see the busiest places.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'orion',
+        index: '07',
+        category: 'Geospatial',
+        title: 'Orion',
+        subtitle: 'Project & Phone Activity Dashboard',
+        year: '2026',
+        role: 'Frontend Developer',
+        shortDesc: 'Light, table-first dashboard for managing projects. Each project shows its targets, their interactions, and their locations on one page.',
+        problem: 'A project with several targets is hard to review when every target has to be opened one by one.',
+        solution: 'A project page that combines data usage, an interaction matrix, a map, and team insights.',
+        tags: ['Next.js', 'React.js', 'TypeScript', 'Leaflet'],
+        techBreakdown: [
+          { name: 'Next.js 14', role: 'Web App', rationale: 'App Router with protected routes and typed services.' },
+          { name: 'Leaflet', role: 'Maps', rationale: 'Draws source locations, routes, and geofences.' },
+          { name: 'TanStack Query', role: 'Server State', rationale: 'Keeps project and tracking data cached between pages.' },
+          { name: 'Recharts', role: 'Charts', rationale: 'Shows data usage and weekly project activity.' }
+        ],
+        highlights: [
+          'Interaction matrix and relation graph between targets.',
+          'Geo Ping alerts by radius or by drawn area.',
+          'Search by phone number, name, or other identities.'
+        ],
+        demo: {
+          url: 'https://orion-demo-ryanprtma.vercel.app/login',
+          username: 'demo@orion.example.com',
+          password: 'demo',
+          roleLabel: 'Demo Admin',
+          note: 'Frontend demo with sample data that runs in your browser. All people, numbers, and movements are fictional, and a page reload restores the original data.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter with the demo account in two clicks.',
+            image: 'images/previews/orion-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Click "Fill it in"', desc: 'The demo email and password are filled in for you. Then click "Log In".' }
+            ]
+          },
+          {
+            id: 'dashboard',
+            index: '02',
+            title: 'Reading the Dashboard',
+            summary: 'Start from recent searches, tracking, and projects.',
+            image: 'images/previews/orion-dashboard.webp',
+            steps: [
+              { title: 'Search', desc: 'Type 6280070541744 in the search box and press Enter.' },
+              { title: 'Open a Project', desc: 'Choose "View All" next to "Last Opened Project" for the full list.' }
+            ]
+          },
+          {
+            id: 'project',
+            index: '03',
+            title: 'Reviewing a Project',
+            summary: 'See every target of a project on one page.',
+            image: 'images/previews/orion-project.webp',
+            steps: [
+              { title: 'Open "Operation Aurora"', desc: 'Choose the third icon in the top menu, then click the arrow at the end of the project row.' },
+              { title: 'Read the Matrix', desc: 'Darker cells in "Top 5 WhatsApp Interaction" mean more calls between two targets.' },
+              { title: 'Share an Insight', desc: 'Write a note under "Insight" and click "Publish".' }
+            ]
+          },
+          {
+            id: 'location',
+            index: '04',
+            title: 'Following a Location History',
+            summary: 'See the route and the most visited places.',
+            image: 'images/previews/orion-location.webp',
+            steps: [
+              { title: 'Open a Phone Number', desc: 'Choose the phone icon in the top menu, then click the arrow at the end of a row.' },
+              { title: 'Open the Location Page', desc: 'Click "View More" on the "Source Locations" card.' },
+              { title: 'Read the Page', desc: 'The left list follows the day by time, and the right list shows the most visited places.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'vega',
+        index: '08',
+        category: 'Geospatial',
+        title: 'Vega',
+        subtitle: 'Case Management & Geospatial Analysis',
+        year: '2025',
+        role: 'Frontend Developer',
+        shortDesc: 'Dark-themed case management platform with geospatial tools. It compares several targets on one map and summarizes activity inside a chosen area.',
+        problem: 'Finding which people were in the same place, or what happened inside an area, takes many manual comparisons.',
+        solution: 'Correlation maps that mark shared places, and area tools that summarize activity by circle, polygon, or region.',
+        tags: ['Next.js', 'React.js', 'TypeScript', 'Leaflet'],
+        techBreakdown: [
+          { name: 'Next.js 14', role: 'Web App', rationale: 'App Router with protected routes and typed services.' },
+          { name: 'Leaflet', role: 'Maps', rationale: 'Draws correlations, circles, polygons, and regions.' },
+          { name: 'TanStack Query', role: 'Server State', rationale: 'Caches requests and refreshes lists after a change.' },
+          { name: 'Recharts', role: 'Charts', rationale: 'Shows case activity and hourly data usage.' }
+        ],
+        highlights: [
+          'Correlation of locations, calls, and data usage inside a case.',
+          'Geo Catch and GeoStream for area-based analysis.',
+          'License, staff, and search limit settings.'
+        ],
+        demo: {
+          url: 'https://vega-demo-ryanprtma.vercel.app/login',
+          username: 'demo@vega.example.com',
+          password: 'demo',
+          roleLabel: 'Demo Admin',
+          note: 'Frontend demo with sample data that runs in your browser. All people, numbers, and movements are fictional, and a page reload restores the original data.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter with the demo account in two clicks.',
+            image: 'images/previews/vega-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Click "Fill it in"', desc: 'The demo email and password are filled in for you. Then click "Log In".' }
+            ]
+          },
+          {
+            id: 'correlation',
+            index: '02',
+            title: 'Correlated Locations',
+            summary: 'See where the targets of a case visited the same places.',
+            image: 'images/previews/vega-correlation.webp',
+            steps: [
+              { title: 'Open a Case', desc: 'Choose the folder icon in the left sidebar, then click the arrow at the end of the "Operation Aurora" row.' },
+              { title: 'Open the Location Detail', desc: 'Under "Correlation Overview", click "Detail" on the "Location" card.' },
+              { title: 'Read the Map', desc: 'The "Correlated Locations" list shows the places that targets have in common.' }
+            ]
+          },
+          {
+            id: 'geo-catch',
+            index: '03',
+            title: 'Geo Catch',
+            summary: 'List the fictional devices seen inside an area.',
+            image: 'images/previews/vega-geo-catch.webp',
+            steps: [
+              { title: 'Open Geo Catch', desc: 'Choose "Geo Catch" in the left sidebar, then click the arrow at the end of the "Monas weekend" row.' },
+              { title: 'Pick a Time', desc: 'Use the time menu above the table to change the hour.' }
+            ]
+          },
+          {
+            id: 'geo-stream',
+            index: '04',
+            title: 'GeoStream',
+            summary: 'Summarize app usage inside an area.',
+            image: 'images/previews/vega-geo-stream.webp',
+            steps: [
+              { title: 'Open GeoStream', desc: 'Choose "GeoStream" in the left sidebar, then click the arrow at the end of the "Monas app usage" row.' },
+              { title: 'Read the Overview', desc: 'Compare local and foreign apps, the peak hour, and the most used apps.' }
+            ]
+          }
+        ]
       }
     ];
 
     // Categories without a project are hidden until one is added.
-    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'SaaS', 'IoT', 'Blog', 'Other Projects']
+    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'IoT', 'Blog', 'Other Projects']
       .filter(cat => cat === 'All' || PROJECTS.some(p => p.category === cat));
 
     // ==========================================
