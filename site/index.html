@@ -887,11 +887,101 @@
             ]
           }
         ]
+      },
+      {
+        id: 'bouchon',
+        index: '09',
+        category: 'Developer Tools',
+        title: 'Bouchon Control Panel',
+        subtitle: 'Release Files & Environment Builder',
+        year: '2026',
+        role: 'Fullstack Developer',
+        shortDesc: 'Internal control panel for delivery teams. It stores versioned release archives and builds the environment file for a new client deployment.',
+        problem: 'Every client deployment needs the right release archive and a long environment file, and one wrong value can break it.',
+        solution: 'One private place for versioned archives with changelogs, and a five-step wizard that writes a complete .env file.',
+        tags: ['Next.js', 'Express.js', 'TypeScript', 'MongoDB'],
+        techBreakdown: [
+          { name: 'Next.js 15', role: 'Web App', rationale: 'App Router with protected routes and React Query.' },
+          { name: 'Express 5', role: 'API', rationale: 'Controller, service, and repository layers with JWT login.' },
+          { name: 'MongoDB & GridFS', role: 'Database & Files', rationale: 'Keeps file details and the archives themselves in one place.' },
+          { name: 'GitHub Actions', role: 'CI/CD', rationale: 'Tests the whole flow before and after every deploy.' }
+        ],
+        highlights: [
+          'Upload, search, sort, download, and delete versioned archives.',
+          'Five-step environment builder with feature, provider, and license settings.',
+          'Every demo sign-in gets a private copy of the sample data.'
+        ],
+        demo: {
+          url: 'https://bouchon-demo-ryanprtma.vercel.app/login',
+          username: 'admin@bouchon.example.com',
+          password: 'demo123',
+          roleLabel: 'Demo Admin',
+          note: 'Runs on a real API and database with fictional data. Each sign-in opens its own copy, which is deleted after a day. Please do not upload real files.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter with the demo account in two clicks.',
+            image: 'images/previews/bouchon-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Click "Fill it in"', desc: 'The demo email and password are filled in for you. Then click "Sign in".' }
+            ]
+          },
+          {
+            id: 'files',
+            index: '02',
+            title: 'Release Files',
+            summary: 'Find any version of a product and read what changed.',
+            image: 'images/previews/bouchon-files.webp',
+            steps: [
+              { title: 'Search or Sort', desc: 'Type in "Search Files", or click a column title to sort the list.' },
+              { title: 'Read the Changelog', desc: 'Click the eye button on a row to see the full notes of that version.' },
+              { title: 'Download or Delete', desc: 'Use "Download" to get the ZIP file, or the bin button to delete it.' }
+            ]
+          },
+          {
+            id: 'upload',
+            index: '03',
+            title: 'Upload a Version',
+            summary: 'Add a ZIP archive with its version number and changelog.',
+            image: 'images/previews/bouchon-upload.webp',
+            steps: [
+              { title: 'Open the Form', desc: 'Click "Upload Source Code" above the list.' },
+              { title: 'Fill in the Details', desc: 'Enter a product name, a version number, and the changelog.' },
+              { title: 'Add a ZIP File', desc: 'Choose any harmless ZIP file up to 3 MB, then click "Upload". It appears in the list.' }
+            ]
+          },
+          {
+            id: 'env-features',
+            index: '04',
+            title: 'Environment Builder',
+            summary: 'Set up a deployment step by step.',
+            image: 'images/previews/bouchon-env-features.webp',
+            steps: [
+              { title: 'Start the Wizard', desc: 'Click "+ Generate Env" above the file list.' },
+              { title: 'Go Through the Steps', desc: 'Set the branding, then switch features, data providers, and licenses on or off with "Next Step".' }
+            ]
+          },
+          {
+            id: 'env-output',
+            index: '05',
+            title: 'Generated .env File',
+            summary: 'Copy a complete environment file.',
+            image: 'images/previews/bouchon-env-output.webp',
+            steps: [
+              { title: 'Generate the File', desc: 'In the last step, click "Generate ENV File". The Telegram fields can stay empty.' },
+              { title: 'Copy the Result', desc: 'Check the preview, then click "Copy to Clipboard".' }
+            ]
+          }
+        ]
       }
     ];
 
     // Categories without a project are hidden until one is added.
-    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'IoT', 'Blog', 'Other Projects']
+    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'Developer Tools', 'IoT', 'Blog', 'Other Projects']
       .filter(cat => cat === 'All' || PROJECTS.some(p => p.category === cat));
 
     // ==========================================
