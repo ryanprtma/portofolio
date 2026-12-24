@@ -232,14 +232,14 @@
           'Develops AI agents with LLMs and tool calling, and uses RAG for context-aware answers.',
           'Builds real-time tracking systems with geospatial visualization in Leaflet and Mapbox.',
           'Designs RESTful APIs with NestJS, PostgreSQL, MongoDB, and Redis caching.'
-        ]
-      },
-      {
-        company: 'Labamu', role: 'Backend Developer', period: 'Jul 2026 – Oct 2026', place: 'Onsite',
-        points: [
-          'Implemented GST calculation for Singapore transactions.',
-          'Added KYC-based access control and improved inventory workflows.'
-        ]
+        ],
+        client: {
+          name: 'Labamu', role: 'Backend Developer', period: 'Jul 2026 – Oct 2026', place: 'Onsite',
+          points: [
+            'Implemented GST calculation for Singapore transactions.',
+            'Added KYC-based access control and improved inventory workflows.'
+          ]
+        }
       },
       {
         company: 'Matapedia', role: 'Full Stack Developer', period: '', place: 'Remote',
@@ -271,7 +271,7 @@
         ]
       },
       {
-        company: 'Sriwijaya University', role: 'Backend Developer', period: '', place: 'Indralaya',
+        company: 'Sriwijaya University', role: 'Backend Developer', period: 'Mar 2021 – Aug 2021', place: 'Indralaya',
         points: [
           'Developed an environmental monitoring system for temperature and humidity.',
           'Built Arduino-based sensor devices and connected them to a web dashboard.'
@@ -433,7 +433,7 @@
         title: 'Kuantum HR',
         subtitle: 'AI Interview & Recruitment Platform',
         year: '2026',
-        role: 'Full Stack Developer (Team Project)',
+        role: 'AI Engineer & Full Stack Developer (Team Project)',
         shortDesc: 'Recruitment platform with a recruiter workspace and a candidate portal. Recruiters post jobs, set up AI interviews, and compare candidates by score.',
         problem: 'Screening many applicants by hand takes time, and interview notes are hard to compare fairly between candidates.',
         solution: 'One platform where candidates apply and receive an AI interview invitation, while recruiters review scores and summaries side by side.',
@@ -500,7 +500,7 @@
         title: 'Xelda',
         subtitle: 'Location Intelligence AI Agent',
         year: '2026',
-        role: 'Full Stack Developer',
+        role: 'AI Engineer & Full Stack Developer',
         shortDesc: 'AI agent for location intelligence. Ask in plain language and it analyzes location data to produce summaries, detect anomalies, and surface movement patterns on interactive maps.',
         problem: 'Raw location data is hard to read at scale, and useful patterns stay hidden in long lists of points.',
         solution: 'An interactive map interface with an AI chat window that summarizes the location data being viewed.',
@@ -758,6 +758,11 @@
     }
 
     function renderBackgroundSections() {
+      const renderPoints = points => `
+        <ul class="list-disc pl-5 marker:text-accent flex flex-col gap-1.5 text-sm text-ink/85 leading-relaxed">
+          ${points.map(point => `<li>${point}</li>`).join('')}
+        </ul>
+      `;
       const experienceHtml = EXPERIENCE.map(job => `
         <article class="bg-white border-[1.5px] border-ink p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
           <div class="md:col-span-4">
@@ -765,9 +770,16 @@
             <p class="text-sm text-ink/80 mt-0.5">${job.role}</p>
             <p class="font-mono text-xs text-ink/70 mt-2">${[job.period, job.place].filter(Boolean).join(' / ')}</p>
           </div>
-          <ul class="md:col-span-8 list-disc pl-5 marker:text-accent flex flex-col gap-1.5 text-sm text-ink/85 leading-relaxed">
-            ${job.points.map(point => `<li>${point}</li>`).join('')}
-          </ul>
+          <div class="md:col-span-8">
+            ${renderPoints(job.points)}
+            ${job.client ? `
+              <div class="border-t border-ink/15 mt-4 pt-4">
+                <h4 class="font-bold text-sm text-ink">Client placement: ${job.client.name}</h4>
+                <p class="font-mono text-xs text-ink/70 mt-1 mb-2">${[job.client.role, job.client.period, job.client.place].join(' / ')}</p>
+                ${renderPoints(job.client.points)}
+              </div>
+            ` : ''}
+          </div>
         </article>
       `).join('');
 
