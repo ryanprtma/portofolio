@@ -122,16 +122,22 @@
     }
 
     /* Auto-slider preview frame */
+    .preview-stage {
+      display: grid;
+      overflow: hidden;
+    }
     .preview-slide {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      min-width: 0;
       opacity: 0;
+      visibility: hidden;
       transform: translateX(10px);
       pointer-events: none;
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
     }
     .preview-slide.is-active {
       opacity: 1;
+      visibility: visible;
       transform: translateX(0);
       pointer-events: auto;
     }
@@ -331,6 +337,7 @@
             index: '01',
             title: 'Login & Demo Access',
             summary: 'Sign in to the demo school and pick the role you want to explore.',
+            image: 'images/previews/mumtaz-school-login.webp',
             steps: [
               { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The first load can take a few seconds.' },
               { title: 'Choose the School', desc: 'Select "SMA Mumtaz Demo" in the Sekolah field.' },
@@ -343,6 +350,7 @@
             index: '02',
             title: 'Back Office & Academics',
             summary: 'Open the admin panel and browse students, classes, and schedules.',
+            image: 'images/previews/mumtaz-school-back-office.webp',
             steps: [
               { title: 'Open Back Office', desc: 'After signing in as admin, choose "Back Office" in the main menu.' },
               { title: 'Browse Students', desc: 'Under "Peserta Didik", open "Daftar Peserta Didik" to see the student list.' },
@@ -352,23 +360,24 @@
           {
             id: 'finance',
             index: '03',
-            title: 'Finance & Billing',
-            summary: 'Follow tuition bills, incoming payments, and the general journal.',
+            title: 'Tuition Billing',
+            summary: 'Review student bills and look up payments.',
+            image: 'images/previews/mumtaz-school-finance.webp',
             steps: [
-              { title: 'Open the Finance Dashboard', desc: 'In Back Office, open "Keuangan" and then "Dashboard".' },
-              { title: 'Review Bills and Payments', desc: 'Under "Transaksi", open "Tagihan" for bills and "Penerimaan" for student payments.' },
-              { title: 'Read the Journal and Reports', desc: 'Open "Jurnal Umum" for journal entries and "Laporan Keuangan" for reports.' }
+              { title: 'Open the Bill List', desc: 'In Back Office, open "Keuangan", then "Transaksi", then "Tagihan".' },
+              { title: 'Check a Bill', desc: 'Each row shows the student, amount, invoice number, and payment status.' },
+              { title: 'Look Up a Student', desc: 'Open "Penerimaan" and type a student name to see the payment page.' }
             ]
           },
           {
-            id: 'rapbs',
+            id: 'cbt',
             index: '04',
-            title: 'School Budget (RAPBS)',
-            summary: 'See how a school budget is drafted, realized, and reported.',
+            title: 'Online Exams (CBT)',
+            summary: 'Browse question sets prepared for quizzes and midterm exams.',
+            image: 'images/previews/mumtaz-school-cbt.webp',
             steps: [
-              { title: 'Open the RAPBS Menu', desc: 'In Back Office, expand "RAPBS".' },
-              { title: 'View the Budget Draft', desc: 'Open "Pembuatan RAPBS" to see where budgets are drafted.' },
-              { title: 'Compare with Realization', desc: 'Use "Realisasi RAPBS" and "Laporan RAPBS" to follow income, spending, and reports.' }
+              { title: 'Open the CBT Menu', desc: 'In Back Office, expand "CBT" and choose "Quiz".' },
+              { title: 'Review the Question Sets', desc: 'The list shows the exam type, class, teacher, and number of questions.' }
             ]
           }
         ]
@@ -407,6 +416,7 @@
             index: '01',
             title: 'Asking a Question',
             summary: 'Get answers from the sample marketing data in plain language.',
+            image: 'images/previews/insightstream-ask.webp',
             steps: [
               { title: 'Open the Chat', desc: 'Use the "Open Live Demo" button. No login is required.' },
               { title: 'Type a Question', desc: 'Try "Tampilkan 5 produk dengan harga tertinggi" (show the 5 highest-priced products), then click "Tanya".' },
@@ -418,6 +428,7 @@
             index: '02',
             title: 'Exploring the Data',
             summary: 'Know what the assistant can answer and how to follow up.',
+            image: 'images/previews/insightstream-explore.webp',
             steps: [
               { title: 'Check the Summary Bar', desc: 'The top of the page shows total products, active campaigns, and conversion.' },
               { title: 'Ask About Four Topics', desc: 'The data covers products, audiences, campaigns, and performance metrics.' },
@@ -463,6 +474,7 @@
             index: '01',
             title: 'Login & Demo Access',
             summary: 'Enter as a recruiter or as a job seeker.',
+            image: 'images/previews/kuantum-hr-login.webp',
             steps: [
               { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The demo email and password are already filled in.' },
               { title: 'Choose a Role', desc: 'Pick "Recruiter" or "Job Seeker" above the form. The email changes to match the role.' },
@@ -474,6 +486,7 @@
             index: '02',
             title: 'Reviewing Candidates',
             summary: 'Follow applicants from job post to interview result.',
+            image: 'images/previews/kuantum-hr-recruiter.webp',
             steps: [
               { title: 'Open a Job', desc: 'Choose "Jobs" in the sidebar and open a job to see its applicants.' },
               { title: 'Read the Results', desc: 'Open "Interview Results" for the score and summary of each finished interview.' },
@@ -485,6 +498,7 @@
             index: '03',
             title: 'Candidate Portal',
             summary: 'See the process from the applicant side.',
+            image: 'images/previews/kuantum-hr-candidate.webp',
             steps: [
               { title: 'Log In as a Job Seeker', desc: 'Choose "Job Seeker" on the login page and click "Enter Portal".' },
               { title: 'Check Your Applications', desc: '"My Applications" shows the status and next step of each application.' },
@@ -517,18 +531,56 @@
           'Role-based access from administrator to client.'
         ],
         demo: {
-          url: 'https://zelda-fe.vercel.app/home',
-          note: 'This demo requires an account. A public demo account is not available yet, so only the sign-in page is open.'
+          url: 'https://zelda-fe.vercel.app/login',
+          username: 'demo@xelda.local',
+          password: 'demo',
+          roleLabel: 'Demo Admin',
+          note: 'Click "Try the demo" on the login page to enter directly. All people, numbers, and movements are fictional.'
         },
         features: [
           {
-            id: 'access',
+            id: 'login',
             index: '01',
-            title: 'Getting Access',
-            summary: 'How to see the application while there is no public demo account.',
+            title: 'Login & Demo Access',
+            summary: 'Enter the application with one click.',
+            image: 'images/previews/xelda-login.webp',
             steps: [
-              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button to see the sign-in page.' },
-              { title: 'Sign In with an Account', desc: 'The maps and AI chat open after signing in. A public demo account will be listed here once it is ready.' }
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Click "Try the demo"', desc: 'The demo account signs in automatically. You can also type the credentials shown on this page.' }
+            ]
+          },
+          {
+            id: 'modules',
+            index: '02',
+            title: 'Choosing a Module',
+            summary: 'Start from the home page and pick the kind of analysis you need.',
+            image: 'images/previews/xelda-modules.webp',
+            steps: [
+              { title: 'Look at the Home Page', desc: 'Six modules are available, each with its own color and purpose.' },
+              { title: 'Open a Module', desc: 'Click a card, such as "Zonai" for location movement.' }
+            ]
+          },
+          {
+            id: 'map',
+            index: '03',
+            title: 'Correlated Locations Map',
+            summary: 'See where fictional subjects visited the same places.',
+            image: 'images/previews/xelda-map.webp',
+            steps: [
+              { title: 'Open Case Management', desc: 'In Zonai, choose the folder icon in the left sidebar, then open a case.' },
+              { title: 'Read the Map', desc: 'Markers show visited locations. The left panel lists the places the subjects have in common.' },
+              { title: 'Change the Map Style', desc: 'Switch between Dark, Standard, and Satellite at the top right.' }
+            ]
+          },
+          {
+            id: 'reports',
+            index: '04',
+            title: 'Reports',
+            summary: 'Browse generated reports and their status.',
+            image: 'images/previews/xelda-reports.webp',
+            steps: [
+              { title: 'Open Xelda Report', desc: 'Choose "Xelda Report" on the home page, then the folder icon in the left sidebar.' },
+              { title: 'Check the Status', desc: 'The table shows the timeframe, creation date, and whether each report is completed.' }
             ]
           }
         ]
@@ -569,6 +621,7 @@
             index: '01',
             title: 'Login & Demo Access',
             summary: 'Enter the dashboard with the prefilled demo account.',
+            image: 'images/previews/physics-monitoring-login.webp',
             steps: [
               { title: 'Open the Demo', desc: 'Use the "Open Live Demo" button. You will be taken to the login form.' },
               { title: 'Click "Sign in"', desc: 'The demo username and password are already filled in.' }
@@ -579,6 +632,7 @@
             index: '02',
             title: 'Viewing Readings',
             summary: 'Check the latest value and the history of each measurement.',
+            image: 'images/previews/physics-monitoring-readings.webp',
             steps: [
               { title: 'Choose a Measurement', desc: 'Use the menu to open "Suhu" (temperature), "Kelembaban" (humidity), or "Ketinggian Air" (water level).' },
               { title: 'Browse the History', desc: 'The newest reading is shown first. Use the page links to see older readings, 20 at a time.' }
@@ -589,6 +643,7 @@
             index: '03',
             title: 'Charts & CSV Export',
             summary: 'Open a chart or download the readings from the admin area.',
+            image: 'images/previews/physics-monitoring-export.webp',
             steps: [
               { title: 'Open the Admin Area', desc: 'Choose "Admin" in the menu and click "Sign in". This form is also prefilled.' },
               { title: 'Show the Chart', desc: 'Click "Tampilkan Grafik" to open the line chart.' },
@@ -629,6 +684,7 @@
           id: f.id,
           title: f.title,
           summary: f.summary,
+          image: f.image,
           isFeature: true,
         }));
       }
@@ -859,34 +915,19 @@
             : `navigateTo('detail', '${project.id}')`;
 
           return `
-            <div class="preview-slide ${sIdx === 0 ? 'is-active' : ''} p-3.5 sm:p-4 flex flex-col justify-between bg-cream">
-              <!-- Minimal Wireframe Header -->
-              <div class="flex items-center justify-between gap-2 pb-2 border-b border-ink/15">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-ink/30"></span>
-                  <span class="w-1.5 h-1.5 rounded-full bg-ink/15"></span>
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-ink/60 ml-1">${project.id} / ${slide.isFeature ? 'page' : 'service'}</span>
-                </div>
-                <span class="font-mono text-[10px] text-ink/50">LIVE SPEC</span>
-              </div>
-
-              <!-- Editorial UI Wireframe Body -->
-              <div class="my-auto py-2.5 grid grid-cols-12 gap-2.5 items-center">
-                <div class="col-span-4 bg-white border border-ink/20 p-2 flex flex-col gap-1.5">
-                  <div class="h-1.5 w-3/4 bg-ink"></div>
-                  <div class="h-1.5 w-1/2 bg-accent/80"></div>
-                  <div class="h-1 w-full bg-ink/15 mt-1"></div>
-                  <div class="h-1 w-5/6 bg-ink/15"></div>
-                </div>
-                <div class="col-span-8 flex flex-col gap-1.5">
-                  <button onclick="${targetAction}" class="text-left group/slide focus:outline-none">
-                    <div class="font-bold text-sm text-ink group-hover/slide:text-accent transition-colors leading-snug line-clamp-1">
-                      ${slide.title} →
-                    </div>
-                  </button>
-                  <p class="text-[11px] text-ink/70 leading-snug line-clamp-2">${slide.summary}</p>
-                </div>
+            <div class="preview-slide ${sIdx === 0 ? 'is-active' : ''} flex flex-col bg-cream">
+              ${slide.image ? `
+                <button onclick="${targetAction}" class="block w-full aspect-video bg-white border-b border-ink/20 overflow-hidden" aria-label="Open guide: ${slide.title}">
+                  <img src="${slide.image}" alt="${project.title}: ${slide.title}" width="960" height="540" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
+                </button>
+              ` : ''}
+              <div class="px-3.5 py-3">
+                <button onclick="${targetAction}" class="text-left group/slide focus:outline-none">
+                  <span class="font-bold text-sm text-ink group-hover/slide:text-accent transition-colors leading-snug line-clamp-1">
+                    ${slide.title} →
+                  </span>
+                </button>
+                <p class="text-xs text-ink/70 leading-snug line-clamp-2 mt-1">${slide.summary}</p>
               </div>
             </div>
           `;
@@ -928,7 +969,7 @@
               onmouseenter="pauseCardSlider('${project.id}', true)"
               onmouseleave="pauseCardSlider('${project.id}', false)"
             >
-              <div class="relative h-[136px] sm:h-[128px] w-full">
+              <div class="preview-stage w-full">
                 ${slidesMarkup}
               </div>
               <!-- Slider Footer Controls -->
