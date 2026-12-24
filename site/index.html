@@ -174,6 +174,7 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
         <button onclick="navigateTo('home', 'work')" class="link-underline text-ink hover:text-accent transition-colors">Work</button>
         <button onclick="navigateTo('home', 'stack')" class="link-underline text-ink hover:text-accent transition-colors">Tech Stack</button>
+        <button onclick="navigateTo('home', 'experience')" class="link-underline text-ink hover:text-accent transition-colors">Experience</button>
         <button onclick="navigateTo('detail', 'mumtaz-school')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
       </nav>
 
@@ -190,18 +191,18 @@
   <main id="app" class="flex-grow w-full"></main>
 
   <!-- Editorial Footer -->
-  <footer class="border-t-[1.5px] border-ink bg-white mt-20">
+  <footer class="border-t-[1.5px] border-ink bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div>
         <div class="font-extrabold text-lg tracking-tight">RYAN APRATAMA</div>
-        <p class="font-mono text-xs text-ink/70 mt-1">Fullstack & Backend Developer</p>
+        <p class="font-mono text-xs text-ink/70 mt-1">Software Engineer & AI Engineer</p>
       </div>
       <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
         <a href="https://github.com/ryanprtma" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>
         <span class="text-ink/30">/</span>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/ryan-apratama-b4ab76237/" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn</a>
         <span class="text-ink/30">/</span>
-        <button onclick="copyText('ryan.apratama@example.com', 'Email copied to clipboard')" class="link-underline text-accent">ryan.apratama@example.com</button>
+        <button onclick="copyText('ryan.apratamaaa@gmail.com', 'Email copied to clipboard')" class="link-underline text-accent">ryan.apratamaaa@gmail.com</button>
       </div>
     </div>
   </footer>
@@ -214,14 +215,82 @@
     // 1. DATA STORE: PROJECTS, TECH STACK, GUIDES
     // ==========================================
     const TECH_STACK = [
-      { name: 'Node.js', category: 'Backend Runtime', note: 'Event-driven REST APIs & services' },
-      { name: 'Next.js', category: 'Fullstack Framework', note: 'SSR, App Router & performance' },
-      { name: 'React.js', category: 'Frontend Library', note: 'Modular state-driven UI systems' },
-      { name: 'Laravel', category: 'PHP Framework', note: 'Enterprise MVC & accounting apps' },
-      { name: 'REST APIs', category: 'Architecture', note: 'Contract-first, clean JSON endpoints' },
-      { name: 'GitHub', category: 'Version Control', note: 'CI workflows & structured reviews' },
-      { name: 'Postman', category: 'API Testing', note: 'Automated collections & docs' },
-      { name: 'Figma', category: 'UI Architecture', note: 'Design tokens & wireframing' },
+      { name: 'TypeScript & JavaScript', category: 'Languages', note: 'Node.js, Express, and Hapi services' },
+      { name: 'Python, Go & Java', category: 'Languages', note: 'AI services and high-performance APIs' },
+      { name: 'React.js & Next.js', category: 'Frontend', note: 'Redux, React Query, Leaflet, and Mapbox' },
+      { name: 'NestJS', category: 'Backend', note: 'Scalable RESTful APIs with access control' },
+      { name: 'PHP & Laravel', category: 'Backend', note: 'School finance, HRIS, and inventory systems' },
+      { name: 'LLM & AI Agents', category: 'AI Engineering', note: 'RAG, tool calling, and prompt engineering' },
+      { name: 'PostgreSQL, MySQL & MongoDB', category: 'Databases', note: 'Query optimization, indexing, and caching' },
+      { name: 'Docker, Railway & AWS', category: 'Deployment', note: 'Containers, CI/CD, and cloud hosting' },
+    ];
+
+    const EXPERIENCE = [
+      {
+        company: 'Sprout Digital', role: 'AI Engineer & Full Stack Developer', period: 'Sep 2025 – Now', place: 'Onsite',
+        points: [
+          'Develops AI agents with LLMs and tool calling, and uses RAG for context-aware answers.',
+          'Builds real-time tracking systems with geospatial visualization in Leaflet and Mapbox.',
+          'Designs RESTful APIs with NestJS, PostgreSQL, MongoDB, and Redis caching.'
+        ]
+      },
+      {
+        company: 'Labamu', role: 'Backend Developer', period: 'Jul 2026 – Oct 2026', place: 'Onsite',
+        points: [
+          'Implemented GST calculation for Singapore transactions.',
+          'Added KYC-based access control and improved inventory workflows.'
+        ]
+      },
+      {
+        company: 'Matapedia', role: 'Full Stack Developer', period: '', place: 'Remote',
+        points: [
+          'Built core features for a publishing and CMS platform with Next.js and TypeScript.',
+          'Created a customizable rich text editor with SlateJS.'
+        ]
+      },
+      {
+        company: 'Mumtaz Technology Indonesia', role: 'Full Stack Developer', period: 'Jul 2022 – Oct 2025', place: 'Remote',
+        points: [
+          'Developed school finance and billing systems with Laravel and PostgreSQL.',
+          'Enhanced RAPBS, payroll, and administrative workflows for schools.',
+          'Built internal HRIS and inventory systems, with RabbitMQ between services.'
+        ]
+      },
+      {
+        company: 'DANA Indonesia', role: 'Backend Developer (Partnership Capstone Project)', period: 'Sep 2023 – Nov 2023', place: 'Remote',
+        points: [
+          'Built social commerce backend services with Go, PostgreSQL, and Domain-Driven Design.',
+          'Integrated Xendit payments and cursor-based pagination for feeds.'
+        ]
+      },
+      {
+        company: 'Evermos', role: 'Backend Developer', period: 'Apr 2022 – Jun 2022', place: 'Remote',
+        points: [
+          'Migrated legacy PHP Yii services to Go.',
+          'Rebuilt inventory and shipment services for better performance.'
+        ]
+      },
+      {
+        company: 'Sriwijaya University', role: 'Backend Developer', period: '', place: 'Indralaya',
+        points: [
+          'Developed an environmental monitoring system for temperature and humidity.',
+          'Built Arduino-based sensor devices and connected them to a web dashboard.'
+        ]
+      }
+    ];
+
+    const EDUCATION = {
+      degree: 'Bachelor of Physics Science',
+      detail: 'Graduated August 2021 / GPA 3.34',
+      thesis: 'Thesis: a radio-frequency system that sends temperature and humidity readings to the web using Arduino Uno and an Ethernet shield.'
+    };
+
+    const CERTIFICATIONS = [
+      { name: 'Cloud Practitioner Essentials', issuer: 'Dicoding Indonesia' },
+      { name: 'Back-End Applications for Beginners', issuer: 'Dicoding Indonesia' },
+      { name: 'JavaScript Fundamentals', issuer: 'Dicoding Indonesia' },
+      { name: 'Backend Developer in Golang', issuer: 'Refactory' },
+      { name: 'Laravel', issuer: 'Sanbercode' }
     ];
 
     const PROJECTS = [
@@ -231,8 +300,8 @@
         category: 'SaaS',
         title: 'Mumtaz School Platform',
         subtitle: 'Multi-School Management System',
-        year: '2022',
-        role: 'Backend Developer',
+        year: '2022–2025',
+        role: 'Full Stack Developer',
         shortDesc: 'Web-based school management platform covering academics, finance, payroll, admissions, exams, library, and canteen, with a separate role for each type of user.',
         problem: 'Schools run academics, billing, staffing, and admissions in separate tools, so the same student and payment data has to be kept in step by hand.',
         solution: 'One modular Laravel application where each department has its own module, and role-based access decides what every account can see and do.',
@@ -311,7 +380,7 @@
         title: 'InsightStream',
         subtitle: 'Sales & Marketing Analytics Agent',
         year: '2026',
-        role: 'AI & Fullstack Developer',
+        role: 'AI Engineer & Full Stack Developer',
         shortDesc: 'Chat assistant for marketing teams. Ask about products, audiences, campaigns, or performance in plain language and get an answer drawn from real query results.',
         problem: 'Marketing teams need quick answers from their data, but writing SQL or waiting for a report slows down everyday decisions.',
         solution: 'An AI service turns each question into SQL, the backend validates it against strict rules, and the result comes back as a short explanation with a table or chart.',
@@ -358,13 +427,80 @@
         ]
       },
       {
-        id: 'xelda',
+        id: 'kuantum-hr',
         index: '03',
+        category: 'AI Agent',
+        title: 'Kuantum HR',
+        subtitle: 'AI Interview & Recruitment Platform',
+        year: '2026',
+        role: 'Full Stack Developer (Team Project)',
+        shortDesc: 'Recruitment platform with a recruiter workspace and a candidate portal. Recruiters post jobs, set up AI interviews, and compare candidates by score.',
+        problem: 'Screening many applicants by hand takes time, and interview notes are hard to compare fairly between candidates.',
+        solution: 'One platform where candidates apply and receive an AI interview invitation, while recruiters review scores and summaries side by side.',
+        tags: ['React.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
+        techBreakdown: [
+          { name: 'React & Vite', role: 'Web App', rationale: 'Separate areas for recruiters and job seekers in a single application.' },
+          { name: 'Express & TypeScript', role: 'REST API', rationale: 'Modules for jobs, applications, interview sessions, and results.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Versioned SQL migrations with demo data that refreshes itself.' },
+          { name: 'GitHub Actions', role: 'CI/CD', rationale: 'Checks the build and publishes the API as a Docker image.' }
+        ],
+        highlights: [
+          'Interview personas: Technical Advisor, Peer Engineer, and Product Leader.',
+          'Candidate comparison and interview results for each job.',
+          'Access codes for candidates to enter their interview.',
+          'Started at the Sprout Hackathon as a team project.'
+        ],
+        demo: {
+          url: 'https://kuantum-hr-indol.vercel.app/login',
+          username: 'kuantum-hr-demo@yopmail.com',
+          password: 'demo1234',
+          roleLabel: 'Recruiter',
+          note: 'The login form is already filled in. The first login can take several seconds. All companies and candidates are fictional.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter as a recruiter or as a job seeker.',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The demo email and password are already filled in.' },
+              { title: 'Choose a Role', desc: 'Pick "Recruiter" or "Job Seeker" above the form. The email changes to match the role.' },
+              { title: 'Enter the Workspace', desc: 'Click "Log In" as a recruiter or "Enter Portal" as a job seeker.' }
+            ]
+          },
+          {
+            id: 'recruiter',
+            index: '02',
+            title: 'Reviewing Candidates',
+            summary: 'Follow applicants from job post to interview result.',
+            steps: [
+              { title: 'Open a Job', desc: 'Choose "Jobs" in the sidebar and open a job to see its applicants.' },
+              { title: 'Read the Results', desc: 'Open "Interview Results" for the score and summary of each finished interview.' },
+              { title: 'Compare Candidates', desc: 'Use "Comparison" to see scores side by side.' }
+            ]
+          },
+          {
+            id: 'candidate',
+            index: '03',
+            title: 'Candidate Portal',
+            summary: 'See the process from the applicant side.',
+            steps: [
+              { title: 'Log In as a Job Seeker', desc: 'Choose "Job Seeker" on the login page and click "Enter Portal".' },
+              { title: 'Check Your Applications', desc: '"My Applications" shows the status and next step of each application.' },
+              { title: 'Browse Open Jobs', desc: 'Open "Marketplace" to see available positions.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'xelda',
+        index: '04',
         category: 'AI Agent',
         title: 'Xelda',
         subtitle: 'Location Intelligence AI Agent',
         year: '2026',
-        role: 'Frontend Developer',
+        role: 'Full Stack Developer',
         shortDesc: 'AI agent for location intelligence. Ask in plain language and it analyzes location data to produce summaries, detect anomalies, and surface movement patterns on interactive maps.',
         problem: 'Raw location data is hard to read at scale, and useful patterns stay hidden in long lists of points.',
         solution: 'An interactive map interface with an AI chat window that summarizes the location data being viewed.',
@@ -399,12 +535,12 @@
       },
       {
         id: 'physics-monitoring',
-        index: '04',
+        index: '05',
         category: 'IoT',
         title: 'Physics Monitoring',
         subtitle: 'Temperature, Humidity & Water Level Dashboard',
         year: '2021',
-        role: 'Fullstack Developer',
+        role: 'Backend Developer',
         shortDesc: 'Monitoring website for the Physical Oceanography and Atmospheric Science Laboratory at Sriwijaya University, showing temperature, humidity, and water level readings.',
         problem: 'Laboratory readings need to be easy to check from anywhere, together with their history.',
         solution: 'A lightweight PHP dashboard with one page per measurement, charts, and CSV export for further analysis.',
@@ -568,7 +704,7 @@
 
     function navigateTo(view, projectId = null, featureId = null) {
       currentState.view = view;
-      if (projectId) currentState.projectId = projectId;
+      if (projectId && view !== 'home') currentState.projectId = projectId;
       if (featureId) {
         currentState.featureId = featureId;
       } else if (view === 'howto' && projectId) {
@@ -619,6 +755,53 @@
         toast.style.transition = 'opacity 0.2s ease';
         setTimeout(() => toast.remove(), 200);
       }, 2400);
+    }
+
+    function renderBackgroundSections() {
+      const experienceHtml = EXPERIENCE.map(job => `
+        <article class="bg-white border-[1.5px] border-ink p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
+          <div class="md:col-span-4">
+            <h3 class="font-bold text-lg text-ink">${job.company}</h3>
+            <p class="text-sm text-ink/80 mt-0.5">${job.role}</p>
+            <p class="font-mono text-xs text-ink/70 mt-2">${[job.period, job.place].filter(Boolean).join(' / ')}</p>
+          </div>
+          <ul class="md:col-span-8 list-disc pl-5 marker:text-accent flex flex-col gap-1.5 text-sm text-ink/85 leading-relaxed">
+            ${job.points.map(point => `<li>${point}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      return `
+        <section id="experience" class="border-t-[1.5px] border-ink py-16 sm:py-20 scroll-mt-16">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">03 / Background</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 mb-8">Work Experience</h2>
+            <div class="flex flex-col gap-4">${experienceHtml}</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight mb-4">Education</h2>
+                <div class="bg-white border-[1.5px] border-ink p-5 sm:p-6">
+                  <h3 class="font-bold text-lg">${EDUCATION.degree}</h3>
+                  <p class="font-mono text-xs text-ink/70 mt-1">${EDUCATION.detail}</p>
+                  <p class="text-sm text-ink/85 leading-relaxed mt-3">${EDUCATION.thesis}</p>
+                </div>
+              </div>
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight mb-4">Certifications</h2>
+                <ul class="bg-white border-[1.5px] border-ink px-5 sm:px-6 py-2">
+                  ${CERTIFICATIONS.map(c => `
+                    <li class="py-2.5 border-b border-ink/15 last:border-b-0 flex flex-wrap justify-between gap-x-4">
+                      <span class="text-sm font-semibold">${c.name}</span>
+                      <span class="text-sm text-ink/70">${c.issuer}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
     }
 
     function renderHomepage() {
@@ -781,15 +964,15 @@
               <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-10 md:gap-12">
                 <div class="max-w-3xl">
                   <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-5 border border-ink bg-white px-3 py-1">
-                    <span>Fullstack & Backend Developer</span>
+                    <span>Software Engineer & AI Engineer</span>
                   </div>
 
                   <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-ink">
-                    Building reliable <span class="text-accent underline decoration-2 underline-offset-4">backend systems</span> & crisp web apps.
+                    Building scalable web apps & <span class="text-accent underline decoration-2 underline-offset-4">AI-powered</span> products.
                   </h1>
 
                   <p class="mt-6 text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl">
-                    Hi, I'm <strong>Ryan Apratama</strong>. I architect scalable REST APIs, financial modules, and internal operations dashboards with clean code, high contrast UX, and zero unnecessary bloat.
+                    Hi, I'm <strong>Ryan Apratama</strong>, a Software Engineer with 4+ years of experience building web applications and enterprise systems. I work across frontend and backend, and bring AI agents and LLM features into real products.
                   </p>
 
                   <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -803,7 +986,7 @@
                 <div class="shrink-0 self-start md:self-center">
                   <div class="relative w-32 h-32 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-full border-[2px] border-ink bg-white p-1.5 shadow-[6px_6px_0px_#F2542D]">
                     <img
-                      src="https://placehold.co/400x400/111111/F8F6F1?text=RA"
+                      src="images/profile.jpg"
                       onerror="this.onerror=null;this.src='https://placehold.co/400x400/111111/F8F6F1?text=RA'"
                       alt="Ryan Apratama Profile Photo"
                       class="w-full h-full object-cover rounded-full"
@@ -853,6 +1036,8 @@
               </div>
             </div>
           </section>
+
+          ${renderBackgroundSections()}
         </div>
       `;
     }

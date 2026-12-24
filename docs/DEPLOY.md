@@ -15,6 +15,7 @@ Alamat production saat ini: https://infallible-euclid-2dedf8.netlify.app
 
 ```
 site/index.html                 halaman portofolio
+site/images/                    gambar, termasuk foto profil
 netlify.toml                    folder publish dan header
 .github/workflows/deploy.yml    deploy otomatis
 ```
