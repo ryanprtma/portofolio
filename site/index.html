@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RYAN.DEV — Fullstack & Backend Developer</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F6F1',
+            ink: '#111111',
+            accent: '#F2542D',
+            'accent-hover': '#D9431F',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base Editorial Styling */
+    html {
+      scroll-behavior: smooth;
+      background-color: #F8F6F1;
+      color: #111111;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F8F6F1;
+      color: #111111;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tactile brutalist/editorial button hover shift */
+    .btn-editorial {
+      border: 1.5px solid #111111;
+      transition: transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.15s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-editorial:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0px #111111;
+    }
+    .btn-editorial:active {
+      transform: translate(0px, 0px);
+      box-shadow: 0px 0px 0px #111111;
+    }
+
+    /* Subtle card lift on hover */
+    .card-editorial {
+      border: 1.5px solid #111111;
+      background-color: #FFFFFF;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .card-editorial:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #111111;
+    }
+
+    /* Crisp link underline animation */
+    .link-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: #F2542D;
+      transform-origin: bottom right;
+      transition: transform 0.25s ease-out;
+    }
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* Subtle fade-in for SPA view transitions */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast notification */
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-animate {
+      animation: toastIn 0.2s ease-out forwards;
+    }
+
+    /* Auto-slider preview frame */
+    .preview-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(10px);
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .preview-slide.is-active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .slider-progress-bar {
+      height: 2px;
+      background-color: #F2542D;
+      width: 0%;
+      transition: width 3.2s linear;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F6F1;
+      border-left: 1px solid #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #111111;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F2542D;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-accent selection:text-white">
+
+  <!-- Editorial Header -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-[1.5px] border-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Name -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-3 h-3 bg-accent border border-ink inline-block transition-transform duration-200 group-hover:rotate-45"></span>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-ink">RYAN<span class="text-accent">.DEV</span></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+        <button onclick="navigateTo('home', 'work')" class="link-underline text-ink hover:text-accent transition-colors">Work</button>
+        <button onclick="navigateTo('home', 'stack')" class="link-underline text-ink hover:text-accent transition-colors">Tech Stack</button>
+        <button onclick="navigateTo('home', 'experience')" class="link-underline text-ink hover:text-accent transition-colors">Experience</button>
+        <button onclick="navigateTo('detail', 'mumtaz-school')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
+      </nav>
+
+      <!-- Availability Badge -->
+      <div class="flex items-center gap-2 border-[1.5px] border-ink bg-white px-3 py-1 rounded-sm font-mono text-[11px] sm:text-xs font-medium uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        <span class="hidden sm:inline">Available for Work</span>
+        <span class="sm:hidden">Available</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Content Container -->
+  <main id="app" class="flex-grow w-full"></main>
+
+  <!-- Editorial Footer -->
+  <footer class="border-t-[1.5px] border-ink bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <div class="font-extrabold text-lg tracking-tight">RYAN APRATAMA</div>
+        <p class="font-mono text-xs text-ink/70 mt-1">Software Engineer & AI Engineer</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
+        <a href="https://github.com/ryanprtma" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>
+        <span class="text-ink/30">/</span>
+        <a href="https://www.linkedin.com/in/ryan-apratama-b4ab76237/" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn</a>
+        <span class="text-ink/30">/</span>
+        <button onclick="copyText('ryan.apratamaaa@gmail.com', 'Email copied to clipboard')" class="link-underline text-accent">ryan.apratamaaa@gmail.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // ==========================================
+    // 1. DATA STORE: PROJECTS, TECH STACK, GUIDES
+    // ==========================================
+    const TECH_STACK = [
+      { name: 'TypeScript & JavaScript', category: 'Languages', note: 'Node.js, Express, and Hapi services' },
+      { name: 'Python, Go & Java', category: 'Languages', note: 'AI services and high-performance APIs' },
+      { name: 'React.js & Next.js', category: 'Frontend', note: 'Redux, React Query, Leaflet, and Mapbox' },
+      { name: 'NestJS', category: 'Backend', note: 'Scalable RESTful APIs with access control' },
+      { name: 'PHP & Laravel', category: 'Backend', note: 'School finance, HRIS, and inventory systems' },
+      { name: 'LLM & AI Agents', category: 'AI Engineering', note: 'RAG, tool calling, and prompt engineering' },
+      { name: 'PostgreSQL, MySQL & MongoDB', category: 'Databases', note: 'Query optimization, indexing, and caching' },
+      { name: 'Docker, Railway & AWS', category: 'Deployment', note: 'Containers, CI/CD, and cloud hosting' },
+    ];
+
+    const EXPERIENCE = [
+      {
+        company: 'Sprout Digital', role: 'AI Engineer & Full Stack Developer', period: 'Sep 2025 – Now', place: 'Onsite',
+        points: [
+          'Develops AI agents with LLMs and tool calling, and uses RAG for context-aware answers.',
+          'Builds real-time tracking systems with geospatial visualization in Leaflet and Mapbox.',
+          'Designs RESTful APIs with NestJS, PostgreSQL, MongoDB, and Redis caching.'
+        ]
+      },
+      {
+        company: 'Labamu', role: 'Backend Developer', period: 'Jul 2026 – Oct 2026', place: 'Onsite',
+        points: [
+          'Implemented GST calculation for Singapore transactions.',
+          'Added KYC-based access control and improved inventory workflows.'
+        ]
+      },
+      {
+        company: 'Matapedia', role: 'Full Stack Developer', period: '', place: 'Remote',
+        points: [
+          'Built core features for a publishing and CMS platform with Next.js and TypeScript.',
+          'Created a customizable rich text editor with SlateJS.'
+        ]
+      },
+      {
+        company: 'Mumtaz Technology Indonesia', role: 'Full Stack Developer', period: 'Jul 2022 – Oct 2025', place: 'Remote',
+        points: [
+          'Developed school finance and billing systems with Laravel and PostgreSQL.',
+          'Enhanced RAPBS, payroll, and administrative workflows for schools.',
+          'Built internal HRIS and inventory systems, with RabbitMQ between services.'
+        ]
+      },
+      {
+        company: 'DANA Indonesia', role: 'Backend Developer (Partnership Capstone Project)', period: 'Sep 2023 – Nov 2023', place: 'Remote',
+        points: [
+          'Built social commerce backend services with Go, PostgreSQL, and Domain-Driven Design.',
+          'Integrated Xendit payments and cursor-based pagination for feeds.'
+        ]
+      },
+      {
+        company: 'Evermos', role: 'Backend Developer', period: 'Apr 2022 – Jun 2022', place: 'Remote',
+        points: [
+          'Migrated legacy PHP Yii services to Go.',
+          'Rebuilt inventory and shipment services for better performance.'
+        ]
+      },
+      {
+        company: 'Sriwijaya University', role: 'Backend Developer', period: '', place: 'Indralaya',
+        points: [
+          'Developed an environmental monitoring system for temperature and humidity.',
+          'Built Arduino-based sensor devices and connected them to a web dashboard.'
+        ]
+      }
+    ];
+
+    const EDUCATION = {
+      degree: 'Bachelor of Physics Science',
+      detail: 'Graduated August 2021 / GPA 3.34',
+      thesis: 'Thesis: a radio-frequency system that sends temperature and humidity readings to the web using Arduino Uno and an Ethernet shield.'
+    };
+
+    const CERTIFICATIONS = [
+      { name: 'Cloud Practitioner Essentials', issuer: 'Dicoding Indonesia' },
+      { name: 'Back-End Applications for Beginners', issuer: 'Dicoding Indonesia' },
+      { name: 'JavaScript Fundamentals', issuer: 'Dicoding Indonesia' },
+      { name: 'Backend Developer in Golang', issuer: 'Refactory' },
+      { name: 'Laravel', issuer: 'Sanbercode' }
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'mumtaz-school',
+        index: '01',
+        category: 'SaaS',
+        title: 'Mumtaz School Platform',
+        subtitle: 'Multi-School Management System',
+        year: '2022–2025',
+        role: 'Full Stack Developer',
+        shortDesc: 'Web-based school management platform covering academics, finance, payroll, admissions, exams, library, and canteen, with a separate role for each type of user.',
+        problem: 'Schools run academics, billing, staffing, and admissions in separate tools, so the same student and payment data has to be kept in step by hand.',
+        solution: 'One modular Laravel application where each department has its own module, and role-based access decides what every account can see and do.',
+        tags: ['Laravel', 'PHP', 'PostgreSQL', 'Docker', 'GitHub Actions'],
+        techBreakdown: [
+          { name: 'Laravel 5.6 / PHP 7.4', role: 'Core Backend', rationale: 'Modular architecture with 15 modules, from Academic and Finance to CBT and Canteen.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Stores academic, financial, and staffing records for multiple schools.' },
+          { name: 'Role-Based Access', role: 'Authorization', rationale: 'Roles and permissions are assigned per school, for staff, students, and parents.' },
+          { name: 'Docker & GitHub Actions', role: 'Build & Test', rationale: 'Every push builds the image, migrates, seeds demo data, and runs a login smoke test.' }
+        ],
+        highlights: [
+          'More than 20 demo roles, including principal, teacher, treasurer, student, and parent.',
+          'Finance module with chart of accounts, tuition billing, payments, and journals.',
+          'RAPBS module for drafting school budgets and tracking their realization.',
+          'Originally developed at PT. Class Indonesia. This demo contains fictional data only.'
+        ],
+        demo: {
+          url: 'https://platform-core-production-3729fa7c.up.railway.app/auth/login',
+          username: 'admin',
+          password: 'demo1234',
+          roleLabel: 'School Administrator',
+          note: 'Choose the school "SMA Mumtaz Demo" on the login form. All data is fictional.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Sign in to the demo school and pick the role you want to explore.',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The first load can take a few seconds.' },
+              { title: 'Choose the School', desc: 'Select "SMA Mumtaz Demo" in the Sekolah field.' },
+              { title: 'Sign In', desc: 'Enter the demo username and password shown on this page, then click "Sign in".' },
+              { title: 'Try Another Role', desc: 'The same password works for other usernames, such as kepsek (principal), guru (teacher), bendahara (treasurer), siswa (student), and ortu (parent).' }
+            ]
+          },
+          {
+            id: 'back-office',
+            index: '02',
+            title: 'Back Office & Academics',
+            summary: 'Open the admin panel and browse students, classes, and schedules.',
+            steps: [
+              { title: 'Open Back Office', desc: 'After signing in as admin, choose "Back Office" in the main menu.' },
+              { title: 'Browse Students', desc: 'Under "Peserta Didik", open "Daftar Peserta Didik" to see the student list.' },
+              { title: 'Check Classes and Schedules', desc: 'Open "Rombel Kelas" for class groups and "Jadwal Pelajaran" for the timetable.' }
+            ]
+          },
+          {
+            id: 'finance',
+            index: '03',
+            title: 'Finance & Billing',
+            summary: 'Follow tuition bills, incoming payments, and the general journal.',
+            steps: [
+              { title: 'Open the Finance Dashboard', desc: 'In Back Office, open "Keuangan" and then "Dashboard".' },
+              { title: 'Review Bills and Payments', desc: 'Under "Transaksi", open "Tagihan" for bills and "Penerimaan" for student payments.' },
+              { title: 'Read the Journal and Reports', desc: 'Open "Jurnal Umum" for journal entries and "Laporan Keuangan" for reports.' }
+            ]
+          },
+          {
+            id: 'rapbs',
+            index: '04',
+            title: 'School Budget (RAPBS)',
+            summary: 'See how a school budget is drafted, realized, and reported.',
+            steps: [
+              { title: 'Open the RAPBS Menu', desc: 'In Back Office, expand "RAPBS".' },
+              { title: 'View the Budget Draft', desc: 'Open "Pembuatan RAPBS" to see where budgets are drafted.' },
+              { title: 'Compare with Realization', desc: 'Use "Realisasi RAPBS" and "Laporan RAPBS" to follow income, spending, and reports.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'insightstream',
+        index: '02',
+        category: 'AI Agent',
+        title: 'InsightStream',
+        subtitle: 'Sales & Marketing Analytics Agent',
+        year: '2026',
+        role: 'AI Engineer & Full Stack Developer',
+        shortDesc: 'Chat assistant for marketing teams. Ask about products, audiences, campaigns, or performance in plain language and get an answer drawn from real query results.',
+        problem: 'Marketing teams need quick answers from their data, but writing SQL or waiting for a report slows down everyday decisions.',
+        solution: 'An AI service turns each question into SQL, the backend validates it against strict rules, and the result comes back as a short explanation with a table or chart.',
+        tags: ['Next.js', 'Node.js', 'FastAPI', 'SQLite', 'Groq'],
+        techBreakdown: [
+          { name: 'Next.js', role: 'Chat UI', rationale: 'Shows answers as text, tables, or bar charts depending on the result.' },
+          { name: 'Express & TypeScript', role: 'Backend API', rationale: 'Clean Architecture backend that owns the database and all SQL safety rules.' },
+          { name: 'FastAPI & Groq', role: 'AI Service', rationale: 'Classifies intent, generates SQL, and writes the answer in Indonesian.' },
+          { name: 'SQLite', role: 'Data Store', rationale: 'Seeded with sample products, audiences, campaigns, and performance metrics.' }
+        ],
+        highlights: [
+          'Only single SELECT statements on approved tables and columns can run.',
+          'Results are limited to 100 rows per query.',
+          'The AI service never connects to the database directly.',
+          'Three separate services, each with its own tests in GitHub Actions.'
+        ],
+        demo: {
+          url: 'https://insightsream-fe-production.up.railway.app/',
+          note: 'No account needed. The assistant answers in Indonesian, using sample data.'
+        },
+        features: [
+          {
+            id: 'ask',
+            index: '01',
+            title: 'Asking a Question',
+            summary: 'Get answers from the sample marketing data in plain language.',
+            steps: [
+              { title: 'Open the Chat', desc: 'Use the "Open Live Demo" button. No login is required.' },
+              { title: 'Type a Question', desc: 'Try "Tampilkan 5 produk dengan harga tertinggi" (show the 5 highest-priced products), then click "Tanya".' },
+              { title: 'Read the Answer', desc: 'A reply usually takes a few seconds. Lists appear as a table or chart under the explanation.' }
+            ]
+          },
+          {
+            id: 'explore',
+            index: '02',
+            title: 'Exploring the Data',
+            summary: 'Know what the assistant can answer and how to follow up.',
+            steps: [
+              { title: 'Check the Summary Bar', desc: 'The top of the page shows total products, active campaigns, and conversion.' },
+              { title: 'Ask About Four Topics', desc: 'The data covers products, audiences, campaigns, and performance metrics.' },
+              { title: 'Ask a Follow-Up', desc: 'Continue in the same chat. The conversation history is sent along with your next question.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'kuantum-hr',
+        index: '03',
+        category: 'AI Agent',
+        title: 'Kuantum HR',
+        subtitle: 'AI Interview & Recruitment Platform',
+        year: '2026',
+        role: 'Full Stack Developer (Team Project)',
+        shortDesc: 'Recruitment platform with a recruiter workspace and a candidate portal. Recruiters post jobs, set up AI interviews, and compare candidates by score.',
+        problem: 'Screening many applicants by hand takes time, and interview notes are hard to compare fairly between candidates.',
+        solution: 'One platform where candidates apply and receive an AI interview invitation, while recruiters review scores and summaries side by side.',
+        tags: ['React.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Docker'],
+        techBreakdown: [
+          { name: 'React & Vite', role: 'Web App', rationale: 'Separate areas for recruiters and job seekers in a single application.' },
+          { name: 'Express & TypeScript', role: 'REST API', rationale: 'Modules for jobs, applications, interview sessions, and results.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Versioned SQL migrations with demo data that refreshes itself.' },
+          { name: 'GitHub Actions', role: 'CI/CD', rationale: 'Checks the build and publishes the API as a Docker image.' }
+        ],
+        highlights: [
+          'Interview personas: Technical Advisor, Peer Engineer, and Product Leader.',
+          'Candidate comparison and interview results for each job.',
+          'Access codes for candidates to enter their interview.',
+          'Started at the Sprout Hackathon as a team project.'
+        ],
+        demo: {
+          url: 'https://kuantum-hr-indol.vercel.app/login',
+          username: 'kuantum-hr-demo@yopmail.com',
+          password: 'demo1234',
+          roleLabel: 'Recruiter',
+          note: 'The login form is already filled in. The first login can take several seconds. All companies and candidates are fictional.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter as a recruiter or as a job seeker.',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The demo email and password are already filled in.' },
+              { title: 'Choose a Role', desc: 'Pick "Recruiter" or "Job Seeker" above the form. The email changes to match the role.' },
+              { title: 'Enter the Workspace', desc: 'Click "Log In" as a recruiter or "Enter Portal" as a job seeker.' }
+            ]
+          },
+          {
+            id: 'recruiter',
+            index: '02',
+            title: 'Reviewing Candidates',
+            summary: 'Follow applicants from job post to interview result.',
+            steps: [
+              { title: 'Open a Job', desc: 'Choose "Jobs" in the sidebar and open a job to see its applicants.' },
+              { title: 'Read the Results', desc: 'Open "Interview Results" for the score and summary of each finished interview.' },
+              { title: 'Compare Candidates', desc: 'Use "Comparison" to see scores side by side.' }
+            ]
+          },
+          {
+            id: 'candidate',
+            index: '03',
+            title: 'Candidate Portal',
+            summary: 'See the process from the applicant side.',
+            steps: [
+              { title: 'Log In as a Job Seeker', desc: 'Choose "Job Seeker" on the login page and click "Enter Portal".' },
+              { title: 'Check Your Applications', desc: '"My Applications" shows the status and next step of each application.' },
+              { title: 'Browse Open Jobs', desc: 'Open "Marketplace" to see available positions.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'xelda',
+        index: '04',
+        category: 'AI Agent',
+        title: 'Xelda',
+        subtitle: 'Location Intelligence AI Agent',
+        year: '2026',
+        role: 'Full Stack Developer',
+        shortDesc: 'AI agent for location intelligence. Ask in plain language and it analyzes location data to produce summaries, detect anomalies, and surface movement patterns on interactive maps.',
+        problem: 'Raw location data is hard to read at scale, and useful patterns stay hidden in long lists of points.',
+        solution: 'An interactive map interface with an AI chat window that summarizes the location data being viewed.',
+        tags: ['Next.js', 'React.js', 'TypeScript', 'Mapbox'],
+        techBreakdown: [
+          { name: 'Next.js 15', role: 'Web App', rationale: 'App Router with protected routes and role-based access.' },
+          { name: 'Mapbox GL', role: 'Interactive Maps', rationale: 'Displays location history and heatmaps.' },
+          { name: 'TanStack Query & Zustand', role: 'State', rationale: 'Separates server data from local interface state.' },
+          { name: 'LLM API', role: 'AI Chat', rationale: 'Requests go through a server-side route, so provider keys stay off the browser.' }
+        ],
+        highlights: [
+          'AI chat window with streamed answers.',
+          'Map views with heatmaps and historical timelines.',
+          'Role-based access from administrator to client.'
+        ],
+        demo: {
+          url: 'https://zelda-fe.vercel.app/home',
+          note: 'This demo requires an account. A public demo account is not available yet, so only the sign-in page is open.'
+        },
+        features: [
+          {
+            id: 'access',
+            index: '01',
+            title: 'Getting Access',
+            summary: 'How to see the application while there is no public demo account.',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button to see the sign-in page.' },
+              { title: 'Sign In with an Account', desc: 'The maps and AI chat open after signing in. A public demo account will be listed here once it is ready.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'physics-monitoring',
+        index: '05',
+        category: 'IoT',
+        title: 'Physics Monitoring',
+        subtitle: 'Temperature, Humidity & Water Level Dashboard',
+        year: '2021',
+        role: 'Backend Developer',
+        shortDesc: 'Monitoring website for the Physical Oceanography and Atmospheric Science Laboratory at Sriwijaya University, showing temperature, humidity, and water level readings.',
+        problem: 'Laboratory readings need to be easy to check from anywhere, together with their history.',
+        solution: 'A lightweight PHP dashboard with one page per measurement, charts, and CSV export for further analysis.',
+        tags: ['PHP', 'PostgreSQL', 'Chart.js', 'Docker'],
+        techBreakdown: [
+          { name: 'PHP 8.3', role: 'Backend', rationale: 'Framework-free application using prepared statements and hashed passwords.' },
+          { name: 'PostgreSQL', role: 'History Store', rationale: 'Keeps temperature, humidity, and water level readings.' },
+          { name: 'Chart.js', role: 'Charts', rationale: 'Draws a line chart for each measurement.' },
+          { name: 'GitHub Actions', role: 'CI/CD & Schedule', rationale: 'Tests the application and can trigger scheduled data collection.' }
+        ],
+        highlights: [
+          'Separate pages for temperature, humidity, and water level.',
+          'Paginated history and CSV download.',
+          'The online demo uses Open-Meteo weather data for the campus area instead of physical sensors.'
+        ],
+        demo: {
+          url: 'https://physics-monitoring-production.up.railway.app/',
+          username: 'admin',
+          password: 'admin123',
+          roleLabel: 'Demo Administrator',
+          note: 'The login form is already filled in. If the first load shows an error, wait a moment and refresh.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Enter the dashboard with the prefilled demo account.',
+            steps: [
+              { title: 'Open the Demo', desc: 'Use the "Open Live Demo" button. You will be taken to the login form.' },
+              { title: 'Click "Sign in"', desc: 'The demo username and password are already filled in.' }
+            ]
+          },
+          {
+            id: 'readings',
+            index: '02',
+            title: 'Viewing Readings',
+            summary: 'Check the latest value and the history of each measurement.',
+            steps: [
+              { title: 'Choose a Measurement', desc: 'Use the menu to open "Suhu" (temperature), "Kelembaban" (humidity), or "Ketinggian Air" (water level).' },
+              { title: 'Browse the History', desc: 'The newest reading is shown first. Use the page links to see older readings, 20 at a time.' }
+            ]
+          },
+          {
+            id: 'export',
+            index: '03',
+            title: 'Charts & CSV Export',
+            summary: 'Open a chart or download the readings from the admin area.',
+            steps: [
+              { title: 'Open the Admin Area', desc: 'Choose "Admin" in the menu and click "Sign in". This form is also prefilled.' },
+              { title: 'Show the Chart', desc: 'Click "Tampilkan Grafik" to open the line chart.' },
+              { title: 'Download the Data', desc: 'Click "Download Data" to save the readings as a CSV file.' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Categories without a project are hidden until one is added.
+    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'SaaS', 'IoT', 'Blog', 'Other Projects']
+      .filter(cat => cat === 'All' || PROJECTS.some(p => p.category === cat));
+
+    // ==========================================
+    // 2. STATE, SLIDER CONTROLLER & CLIENT-SIDE ROUTER
+    // ==========================================
+    let currentState = {
+      view: 'home', // 'home' | 'detail' | 'howto'
+      projectId: 'mumtaz-school',
+      featureId: 'login',
+      selectedCategory: 'All',
+    };
+
+    // Track active slide index and hover pause state per project card
+    const sliderState = {};
+    let sliderIntervals = [];
+
+    function clearAllSliders() {
+      sliderIntervals.forEach(id => clearInterval(id));
+      sliderIntervals = [];
+    }
+
+    function getSliderSlides(project) {
+      const docFeatures = getDocFeatures(project);
+      if (docFeatures.length > 0) {
+        return docFeatures.map(f => ({
+          id: f.id,
+          title: f.title,
+          summary: f.summary,
+          isFeature: true,
+        }));
+      }
+      // Fallback to highlights if project has no separate doc features
+      return project.highlights.slice(0, 3).map((h, i) => ({
+        id: null,
+        title: `Service Module ${String(i + 1).padStart(2, '0')}`,
+        summary: h,
+        isFeature: false,
+      }));
+    }
+
+    function setCardSlide(projectId, nextIndex) {
+      const container = document.getElementById(`slider-${projectId}`);
+      if (!container) return;
+      const slides = container.querySelectorAll('.preview-slide');
+      const dots = container.querySelectorAll('.slider-dot');
+      const counter = document.getElementById(`slider-counter-${projectId}`);
+      const total = slides.length;
+      if (total === 0) return;
+
+      const idx = ((nextIndex % total) + total) % total;
+      if (!sliderState[projectId]) sliderState[projectId] = { index: 0, paused: false };
+      sliderState[projectId].index = idx;
+
+      slides.forEach((el, i) => {
+        el.classList.toggle('is-active', i === idx);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-accent', i === idx);
+        dot.classList.toggle('w-5', i === idx);
+        dot.classList.toggle('bg-ink/25', i !== idx);
+        dot.classList.toggle('w-2', i !== idx);
+      });
+      if (counter) {
+        counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+    }
+
+    function stepCardSlide(projectId, delta) {
+      const current = sliderState[projectId] ? sliderState[projectId].index : 0;
+      setCardSlide(projectId, current + delta);
+    }
+
+    function pauseCardSlider(projectId, isPaused) {
+      if (!sliderState[projectId]) sliderState[projectId] = { index: 0, paused: false };
+      sliderState[projectId].paused = isPaused;
+    }
+
+    function initCardSliders() {
+      clearAllSliders();
+      const filtered = currentState.selectedCategory === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === currentState.selectedCategory);
+
+      filtered.forEach(project => {
+        const slides = getSliderSlides(project);
+        if (slides.length <= 1) return;
+        if (!sliderState[project.id]) sliderState[project.id] = { index: 0, paused: false };
+
+        const timerId = setInterval(() => {
+          if (currentState.view !== 'home') return;
+          if (sliderState[project.id] && sliderState[project.id].paused) return;
+          stepCardSlide(project.id, 1);
+        }, 3200);
+        sliderIntervals.push(timerId);
+      });
+    }
+
+    function getDocFeatures(project) {
+      return project.features || [];
+    }
+
+    function navigateTo(view, projectId = null, featureId = null) {
+      currentState.view = view;
+      if (projectId && view !== 'home') currentState.projectId = projectId;
+      if (featureId) {
+        currentState.featureId = featureId;
+      } else if (view === 'howto' && projectId) {
+        const proj = PROJECTS.find(p => p.id === projectId) || PROJECTS[0];
+        const docs = getDocFeatures(proj);
+        currentState.featureId = docs[0] ? docs[0].id : (proj.features[0]?.id || 'login');
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'home' && projectId) {
+        setTimeout(() => {
+          const el = document.getElementById(projectId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 60);
+      }
+    }
+
+    function setCategory(category) {
+      currentState.selectedCategory = category;
+      render();
+    }
+
+    function copyText(text, message = 'Copied to clipboard') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('Failed to copy');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast-animate bg-ink text-white border-[1.5px] border-accent px-4 py-2.5 font-mono text-xs shadow-[4px_4px_0px_#F2542D] pointer-events-auto';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => toast.remove(), 200);
+      }, 2400);
+    }
+
+    function renderBackgroundSections() {
+      const experienceHtml = EXPERIENCE.map(job => `
+        <article class="bg-white border-[1.5px] border-ink p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
+          <div class="md:col-span-4">
+            <h3 class="font-bold text-lg text-ink">${job.company}</h3>
+            <p class="text-sm text-ink/80 mt-0.5">${job.role}</p>
+            <p class="font-mono text-xs text-ink/70 mt-2">${[job.period, job.place].filter(Boolean).join(' / ')}</p>
+          </div>
+          <ul class="md:col-span-8 list-disc pl-5 marker:text-accent flex flex-col gap-1.5 text-sm text-ink/85 leading-relaxed">
+            ${job.points.map(point => `<li>${point}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+
+      return `
+        <section id="experience" class="border-t-[1.5px] border-ink py-16 sm:py-20 scroll-mt-16">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">03 / Background</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 mb-8">Work Experience</h2>
+            <div class="flex flex-col gap-4">${experienceHtml}</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight mb-4">Education</h2>
+                <div class="bg-white border-[1.5px] border-ink p-5 sm:p-6">
+                  <h3 class="font-bold text-lg">${EDUCATION.degree}</h3>
+                  <p class="font-mono text-xs text-ink/70 mt-1">${EDUCATION.detail}</p>
+                  <p class="text-sm text-ink/85 leading-relaxed mt-3">${EDUCATION.thesis}</p>
+                </div>
+              </div>
+              <div>
+                <h2 class="text-2xl font-extrabold tracking-tight mb-4">Certifications</h2>
+                <ul class="bg-white border-[1.5px] border-ink px-5 sm:px-6 py-2">
+                  ${CERTIFICATIONS.map(c => `
+                    <li class="py-2.5 border-b border-ink/15 last:border-b-0 flex flex-wrap justify-between gap-x-4">
+                      <span class="text-sm font-semibold">${c.name}</span>
+                      <span class="text-sm text-ink/70">${c.issuer}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderHomepage() {
+      const stackHtml = TECH_STACK.map(item => `
+        <div class="bg-white border-[1.5px] border-ink p-4 flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-base text-ink">${item.name}</div>
+            <div class="font-mono text-[10px] uppercase tracking-wider text-accent mt-0.5">${item.category}</div>
+          </div>
+          <p class="text-xs text-ink/75 mt-3 leading-relaxed">${item.note}</p>
+        </div>
+      `).join('');
+
+      const filteredProjects = currentState.selectedCategory === 'All'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === currentState.selectedCategory);
+
+      const categoryTabsHtml = PROJECT_CATEGORIES.map(cat => {
+        const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter(p => p.category === cat).length;
+        const isActive = currentState.selectedCategory === cat;
+        return `
+          <button
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="setCategory('${cat}')"
+            class="btn-editorial px-3.5 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2 ${
+              isActive ? 'bg-ink text-white shadow-[3px_3px_0px_#F2542D]' : 'bg-white text-ink hover:bg-cream'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.5 text-[10px] ${isActive ? 'bg-accent text-white' : 'bg-cream text-ink/70 border border-ink/20'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      const projectCardsHtml = filteredProjects.map(project => {
+        const slides = getSliderSlides(project);
+        const totalSlides = slides.length;
+
+        const slidesMarkup = slides.map((slide, sIdx) => {
+          const targetAction = slide.isFeature && slide.id
+            ? `navigateTo('howto', '${project.id}', '${slide.id}')`
+            : `navigateTo('detail', '${project.id}')`;
+
+          return `
+            <div class="preview-slide ${sIdx === 0 ? 'is-active' : ''} p-3.5 sm:p-4 flex flex-col justify-between bg-cream">
+              <!-- Minimal Wireframe Header -->
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-ink/15">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink/30"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink/15"></span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-ink/60 ml-1">${project.id} / ${slide.isFeature ? 'page' : 'service'}</span>
+                </div>
+                <span class="font-mono text-[10px] text-ink/50">LIVE SPEC</span>
+              </div>
+
+              <!-- Editorial UI Wireframe Body -->
+              <div class="my-auto py-2.5 grid grid-cols-12 gap-2.5 items-center">
+                <div class="col-span-4 bg-white border border-ink/20 p-2 flex flex-col gap-1.5">
+                  <div class="h-1.5 w-3/4 bg-ink"></div>
+                  <div class="h-1.5 w-1/2 bg-accent/80"></div>
+                  <div class="h-1 w-full bg-ink/15 mt-1"></div>
+                  <div class="h-1 w-5/6 bg-ink/15"></div>
+                </div>
+                <div class="col-span-8 flex flex-col gap-1.5">
+                  <button onclick="${targetAction}" class="text-left group/slide focus:outline-none">
+                    <div class="font-bold text-sm text-ink group-hover/slide:text-accent transition-colors leading-snug line-clamp-1">
+                      ${slide.title} →
+                    </div>
+                  </button>
+                  <p class="text-[11px] text-ink/70 leading-snug line-clamp-2">${slide.summary}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const dotsMarkup = totalSlides > 1
+          ? slides.map((_, sIdx) => `
+              <button
+                onclick="setCardSlide('${project.id}', ${sIdx})"
+                class="slider-dot h-1.5 transition-all duration-300 border border-ink/30 ${sIdx === 0 ? 'w-5 bg-accent' : 'w-2 bg-ink/25'}"
+                aria-label="Go to slide ${sIdx + 1}"
+              ></button>
+            `).join('')
+          : '';
+
+        return `
+        <article class="card-editorial view-enter p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <!-- Top Row: Index, Category & Year -->
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-ink/15 mb-5">
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-2xl font-bold text-accent">${project.index}</span>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider border border-ink bg-white px-2 py-0.5 text-ink">${project.category}</span>
+              </div>
+              <span class="font-mono text-xs border border-ink px-2 py-0.5 bg-cream">${project.year}</span>
+            </div>
+
+            <!-- Title & Subtitle -->
+            <h3 class="text-2xl font-extrabold tracking-tight text-ink">${project.title}</h3>
+            <p class="font-mono text-xs text-ink/70 mt-1 uppercase tracking-wide">${project.subtitle}</p>
+
+            <!-- Short Description -->
+            <p class="text-sm text-ink/80 leading-relaxed mt-4">${project.shortDesc}</p>
+
+            <!-- Auto-Slider Preview of Pages / Services -->
+            <div
+              id="slider-${project.id}"
+              class="mt-5 border-[1.5px] border-ink bg-cream overflow-hidden"
+              onmouseenter="pauseCardSlider('${project.id}', true)"
+              onmouseleave="pauseCardSlider('${project.id}', false)"
+            >
+              <div class="relative h-[136px] sm:h-[128px] w-full">
+                ${slidesMarkup}
+              </div>
+              <!-- Slider Footer Controls -->
+              <div class="border-t border-ink/20 bg-white px-3 py-2 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  ${dotsMarkup}
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="slider-counter-${project.id}" class="font-mono text-[10px] font-bold text-ink/60">01 / ${String(totalSlides).padStart(2, '0')}</span>
+                  ${totalSlides > 1 ? `
+                    <div class="flex items-center border border-ink">
+                      <button onclick="stepCardSlide('${project.id}', -1)" class="px-1.5 py-0.5 font-mono text-[10px] font-bold hover:bg-ink hover:text-white transition-colors" aria-label="Previous slide">‹</button>
+                      <button onclick="stepCardSlide('${project.id}', 1)" class="px-1.5 py-0.5 font-mono text-[10px] font-bold border-l border-ink hover:bg-ink hover:text-white transition-colors" aria-label="Next slide">›</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mt-5">
+              ${project.tags.map(tag => `
+                <span class="font-mono text-[11px] font-medium px-2.5 py-1 bg-cream border border-ink text-ink">${tag}</span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mt-8 pt-5 border-t border-ink/15">
+            <button onclick="navigateTo('detail', '${project.id}')" class="btn-editorial bg-white text-ink px-4 py-2.5 text-sm font-bold flex items-center gap-2">
+              Detail Project
+              <span aria-hidden="true">→</span>
+            </button>
+            ${renderDemoLink(project)}
+          </div>
+        </article>
+      `;
+      }).join('');
+
+      return `
+        <div class="view-enter">
+          <!-- HERO SECTION -->
+          <section class="border-b-[1.5px] border-ink bg-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+              <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-10 md:gap-12">
+                <div class="max-w-3xl">
+                  <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-accent mb-5 border border-ink bg-white px-3 py-1">
+                    <span>Software Engineer & AI Engineer</span>
+                  </div>
+
+                  <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-ink">
+                    Building scalable web apps & <span class="text-accent underline decoration-2 underline-offset-4">AI-powered</span> products.
+                  </h1>
+
+                  <p class="mt-6 text-base sm:text-lg text-ink/80 leading-relaxed max-w-2xl">
+                    Hi, I'm <strong>Ryan Apratama</strong>, a Software Engineer with 4+ years of experience building web applications and enterprise systems. I work across frontend and backend, and bring AI agents and LLM features into real products.
+                  </p>
+
+                  <div class="mt-8 flex flex-wrap items-center gap-4">
+                    <button onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})" class="btn-editorial bg-ink text-white px-6 py-3 text-sm font-bold">
+                      View Selected Work ↓
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Circular Profile Photo -->
+                <div class="shrink-0 self-start md:self-center">
+                  <div class="relative w-32 h-32 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-full border-[2px] border-ink bg-white p-1.5 shadow-[6px_6px_0px_#F2542D]">
+                    <img
+                      src="images/profile.jpg"
+                      onerror="this.onerror=null;this.src='https://placehold.co/400x400/111111/F8F6F1?text=RA'"
+                      alt="Ryan Apratama Profile Photo"
+                      class="w-full h-full object-cover rounded-full"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TECH STACK SECTION -->
+          <section id="stack" class="border-b-[1.5px] border-ink bg-cream py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                  <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">01 / Capabilities</span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">Core Tech Stack</h2>
+                </div>
+                <p class="font-mono text-xs text-ink/70 max-w-xs">Tools I rely on daily for API engineering, web interfaces, and delivery.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${stackHtml}
+              </div>
+            </div>
+          </section>
+
+          <!-- SELECTED PROJECTS SECTION -->
+          <section id="work" class="py-16 sm:py-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                  <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">02 / Selected Work</span>
+                  <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Featured Projects</h2>
+                </div>
+                <p class="text-sm text-ink/75 max-w-sm">
+                  Each project includes a full architectural breakdown, tech stack rationale, and step-by-step documentation guides.
+                </p>
+              </div>
+
+              <!-- Category Filter Tabs -->
+              <div class="flex flex-wrap items-center gap-2.5 mb-8 pb-6 border-b-[1.5px] border-ink/15" role="tablist" aria-label="Filter projects by category">
+                ${categoryTabsHtml}
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                ${projectCardsHtml}
+              </div>
+            </div>
+          </section>
+
+          ${renderBackgroundSections()}
+        </div>
+      `;
+    }
+
+    function renderDemoLink(project, extraClass = '') {
+      return `
+        <a href="${project.demo.url}" target="_blank" rel="noopener noreferrer" class="btn-editorial bg-accent text-white px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2 ${extraClass}">
+          Open Live Demo
+          <span aria-hidden="true">↗</span>
+        </a>
+      `;
+    }
+
+    function renderDemoPanel(project) {
+      const demo = project.demo;
+      const credential = (label, value) => `
+        <div class="flex items-center justify-between gap-3 border-[1.5px] border-ink bg-cream px-3 py-2">
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-ink/60">${label}</div>
+            <div class="font-mono text-sm font-bold break-all">${value}</div>
+          </div>
+          <button onclick="copyText('${value}', '${label} copied')" class="font-mono text-xs font-bold text-accent hover:underline shrink-0" aria-label="Copy ${label.toLowerCase()}">Copy</button>
+        </div>
+      `;
+      return `
+        <section class="bg-white border-[1.5px] border-ink p-5 sm:p-6 mb-8" aria-label="Live demo">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-bold text-lg">Live Demo${demo.roleLabel ? ` <span class="font-mono text-xs font-medium text-ink/70">/ ${demo.roleLabel}</span>` : ''}</h2>
+              <p class="text-sm text-ink/80 leading-relaxed mt-1 max-w-2xl">${demo.note}</p>
+            </div>
+            ${renderDemoLink(project, 'shrink-0 self-start sm:self-center')}
+          </div>
+          ${demo.username ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              ${credential('Username', demo.username)}
+              ${credential('Password', demo.password)}
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function renderDetailPage() {
+      const project = PROJECTS.find(p => p.id === currentState.projectId) || PROJECTS[0];
+      const docFeatures = getDocFeatures(project);
+
+      const techBreakdownHtml = project.techBreakdown.map(t => `
+        <div class="bg-white border-[1.5px] border-ink p-4">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-bold text-base">${t.name}</span>
+            <span class="font-mono text-[11px] bg-cream border border-ink px-2 py-0.5">${t.role}</span>
+          </div>
+          <p class="text-xs text-ink/80 leading-relaxed">${t.rationale}</p>
+        </div>
+      `).join('');
+
+      const highlightsHtml = project.highlights.map((h, i) => `
+        <li class="flex items-start gap-3 py-3 border-b border-ink/15 last:border-b-0">
+          <span class="font-mono text-xs font-bold text-accent mt-0.5">${String(i + 1).padStart(2, '0')}</span>
+          <span class="text-sm text-ink/90 leading-relaxed">${h}</span>
+        </li>
+      `).join('');
+
+      const indexListHtml = docFeatures.map((f, idx) => `
+        <button onclick="navigateTo('howto', '${project.id}', '${f.id}')" class="w-full text-left bg-white border-[1.5px] border-ink p-4 sm:p-5 flex items-center justify-between gap-4 group transition-all hover:bg-ink hover:text-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#F2542D]">
+          <div class="flex items-start sm:items-center gap-4">
+            <span class="font-mono text-lg font-bold text-accent">${String(idx + 1).padStart(2, '0')}</span>
+            <div>
+              <div class="font-bold text-base flex items-center gap-2">
+                ${f.title}
+              </div>
+              <p class="text-xs text-ink/70 group-hover:text-cream/80 mt-0.5">${f.summary}</p>
+            </div>
+          </div>
+          <span class="font-mono text-sm font-bold shrink-0 transition-transform group-hover:translate-x-1">Read →</span>
+        </button>
+      `).join('');
+
+      return `
+        <div class="view-enter max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <!-- Back Navigation -->
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <button onclick="navigateTo('home')" class="btn-editorial bg-white px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-2">
+              ← Back to Homepage
+            </button>
+          </div>
+
+          <!-- Editorial Header -->
+          <div class="bg-white border-[1.5px] border-ink p-6 sm:p-10 mb-8">
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs mb-4">
+              <span class="text-accent font-bold">PROJECT ${project.index}</span>
+              <span class="text-ink/30">/</span>
+              <span class="border border-ink bg-cream px-2 py-0.5 font-bold uppercase text-[10px]">${project.category}</span>
+              <span class="text-ink/30">/</span>
+              <span>${project.year}</span>
+              <span class="text-ink/30">/</span>
+              <span>${project.role}</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink">${project.title}</h1>
+            <p class="font-mono text-sm text-ink/70 mt-2 uppercase tracking-wide">${project.subtitle}</p>
+            <p class="text-base text-ink/85 leading-relaxed mt-6 max-w-3xl">${project.shortDesc}</p>
+
+            <!-- Problem & Solution Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 pt-8 border-t-[1.5px] border-ink">
+              <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-widest text-accent mb-2">The Problem</div>
+                <p class="text-sm text-ink/80 leading-relaxed">${project.problem}</p>
+              </div>
+              <div>
+                <div class="font-mono text-xs font-bold uppercase tracking-widest text-ink mb-2">The Solution</div>
+                <p class="text-sm text-ink/80 leading-relaxed">${project.solution}</p>
+              </div>
+            </div>
+          </div>
+
+          ${renderDemoPanel(project)}
+
+          <!-- Tech Stack & Highlights -->
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-10">
+            <div class="lg:col-span-3">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink mb-3">Tech Stack Breakdown</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${techBreakdownHtml}
+              </div>
+            </div>
+            <div class="lg:col-span-2">
+              <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-ink mb-3">Architecture & Highlights</h2>
+              <div class="bg-white border-[1.5px] border-ink p-5">
+                <ul>${highlightsHtml}</ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- How to Use Index -->
+          <section class="border-t-[1.5px] border-ink pt-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">Documentation Index</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">How to Use — ${project.title}</h2>
+              </div>
+              <p class="font-mono text-xs text-ink/70">Select any feature below for step-by-step instructions.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              ${indexListHtml}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderHowToPage() {
+      const project = PROJECTS.find(p => p.id === currentState.projectId) || PROJECTS[0];
+      const docFeatures = getDocFeatures(project);
+      const featureIndex = Math.max(0, docFeatures.findIndex(f => f.id === currentState.featureId));
+      const feature = docFeatures[featureIndex] || project.features[0];
+
+      const prevFeature = featureIndex > 0 ? docFeatures[featureIndex - 1] : null;
+      const nextFeature = featureIndex < docFeatures.length - 1 ? docFeatures[featureIndex + 1] : null;
+
+      const sidebarHtml = docFeatures.map((f, idx) => {
+        const isActive = f.id === feature.id;
+        return `
+          <button onclick="navigateTo('howto', '${project.id}', '${f.id}')" class="w-full text-left px-3.5 py-2.5 border-[1.5px] border-ink text-xs sm:text-sm font-semibold flex items-center gap-3 transition-colors ${
+            isActive
+              ? 'bg-accent text-white shadow-[3px_3px_0px_#111111]'
+              : 'bg-white text-ink hover:bg-ink hover:text-white'
+          }">
+            <span class="font-mono text-[11px] ${isActive ? 'text-white' : 'text-accent'}">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="truncate">${f.title}</span>
+          </button>
+        `;
+      }).join('');
+
+      const stepsHtml = feature.steps.map((s, idx) => `
+        <div class="bg-white border-[1.5px] border-ink p-5 sm:p-6 flex gap-4 sm:gap-5">
+          <div class="w-9 h-9 shrink-0 bg-cream border-[1.5px] border-ink flex items-center justify-center font-mono font-bold text-sm text-ink">
+            ${String(idx + 1).padStart(2, '0')}
+          </div>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-ink">${s.title}</h3>
+            <p class="text-sm text-ink/80 leading-relaxed mt-1.5">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="view-enter max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+          <!-- Breadcrumbs -->
+          <nav class="flex flex-wrap items-center gap-2 font-mono text-xs mb-8">
+            <button onclick="navigateTo('home')" class="hover:text-accent underline underline-offset-2">Home</button>
+            <span class="text-ink/40">/</span>
+            <button onclick="navigateTo('detail', '${project.id}')" class="hover:text-accent underline underline-offset-2">${project.title}</button>
+            <span class="text-ink/40">/</span>
+            <span class="text-accent font-bold">${feature.title}</span>
+          </nav>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Sidebar Quick-Switcher -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+              <div class="border-b border-ink pb-3 mb-4 flex items-center justify-between">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest">${project.title} Guides</span>
+                <button onclick="navigateTo('detail', '${project.id}')" class="font-mono text-[11px] text-accent hover:underline">Overview →</button>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                ${sidebarHtml}
+              </div>
+            </aside>
+
+            <!-- Main Guide Content -->
+            <div class="lg:col-span-8">
+              <div class="mb-6">
+                <span class="font-mono text-xs font-bold uppercase tracking-widest text-accent">Feature Guide ${String(featureIndex + 1).padStart(2, '0')}</span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">${feature.title}</h1>
+                <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">${feature.summary}</p>
+              </div>
+
+              ${renderDemoPanel(project)}
+
+              <!-- Step-by-Step Blocks -->
+              <div class="mt-8 flex flex-col gap-4">
+                ${stepsHtml}
+              </div>
+
+              <!-- Prev / Next Feature Navigation -->
+              <div class="mt-10 pt-6 border-t-[1.5px] border-ink flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                ${prevFeature ? `
+                  <button onclick="navigateTo('howto', '${project.id}', '${prevFeature.id}')" class="btn-editorial bg-white px-4 py-3 text-left">
+                    <div class="font-mono text-[10px] uppercase text-ink/60">← Previous Feature</div>
+                    <div class="font-bold text-sm mt-0.5">${prevFeature.title}</div>
+                  </button>
+                ` : `<div></div>`}
+
+                ${nextFeature ? `
+                  <button onclick="navigateTo('howto', '${project.id}', '${nextFeature.id}')" class="btn-editorial bg-ink text-white px-4 py-3 text-right">
+                    <div class="font-mono text-[10px] uppercase text-cream/70">Next Feature →</div>
+                    <div class="font-bold text-sm mt-0.5">${nextFeature.title}</div>
+                  </button>
+                ` : `
+                  <button onclick="navigateTo('detail', '${project.id}')" class="btn-editorial bg-accent text-white px-4 py-3 text-right">
+                    <div class="font-mono text-[10px] uppercase text-white/80">Finished Guide</div>
+                    <div class="font-bold text-sm mt-0.5">Back to ${project.title} Overview →</div>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (currentState.view === 'home') {
+        app.innerHTML = renderHomepage();
+        initCardSliders();
+      } else if (currentState.view === 'detail') {
+        clearAllSliders();
+        app.innerHTML = renderDetailPage();
+      } else if (currentState.view === 'howto') {
+        clearAllSliders();
+        app.innerHTML = renderHowToPage();
+      }
+    }
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
