@@ -174,7 +174,7 @@
       <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
         <button onclick="navigateTo('home', 'work')" class="link-underline text-ink hover:text-accent transition-colors">Work</button>
         <button onclick="navigateTo('home', 'stack')" class="link-underline text-ink hover:text-accent transition-colors">Tech Stack</button>
-        <button onclick="navigateTo('detail', 'gudangku')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
+        <button onclick="navigateTo('detail', 'mumtaz-school')" class="link-underline text-ink hover:text-accent transition-colors">Docs</button>
       </nav>
 
       <!-- Availability Badge -->
@@ -197,7 +197,7 @@
         <p class="font-mono text-xs text-ink/70 mt-1">Fullstack & Backend Developer</p>
       </div>
       <div class="flex flex-wrap items-center gap-4 text-sm font-semibold">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>
+        <a href="https://github.com/ryanprtma" target="_blank" rel="noopener noreferrer" class="link-underline">GitHub</a>
         <span class="text-ink/30">/</span>
         <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link-underline">LinkedIn</a>
         <span class="text-ink/30">/</span>
@@ -226,443 +226,254 @@
 
     const PROJECTS = [
       {
-        id: 'gudangku',
+        id: 'mumtaz-school',
         index: '01',
-        category: 'SASS',
-        title: 'GudangKu',
-        subtitle: 'Warehouse Shipment Tracker',
-        year: '2025',
-        role: 'Fullstack & Backend Developer',
-        shortDesc: 'End-to-end warehouse shipment tracking platform designed to eliminate blind spots in outbound dispatch, barcode verification, and delivery status updates.',
-        problem: 'Manual spreadsheets caused delayed shipment confirmations, misplaced manifests, and zero real-time visibility between warehouse staff and operations managers.',
-        solution: 'Built a structured web application with strict status state-machines (Pending → Packed → In Transit → Delivered), role-based access, and instant search filtering.',
-        tags: ['Node.js', 'Next.js', 'REST APIs', 'PostgreSQL'],
-        techBreakdown: [
-          { name: 'Node.js & Express', role: 'REST API Layer', rationale: 'Fast non-blocking I/O for concurrent barcode scan updates and manifest generation.' },
-          { name: 'Next.js (React)', role: 'Operations UI', rationale: 'Fast page transitions with server-rendered shipment tables for instant load times.' },
-          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Strict ACID transactions ensuring shipment status logs never go out of sync.' },
-          { name: 'Postman', role: 'QA & Docs', rationale: 'Full endpoint contract verification before frontend integration.' }
-        ],
-        highlights: [
-          'Deterministic shipment lifecycle with full audit timestamp logs.',
-          'Role-based dashboards separating Warehouse Staff and Dispatch Admins.',
-          'Zero-latency multi-filter search across AWB numbers, routes, and statuses.',
-          'Printable dispatch manifests generated cleanly from browser views.'
-        ],
-        demo: {
-          url: 'https://demo-gudangku.ryan.dev',
-          email: 'admin@gudangku.demo',
-          password: 'DemoUser2025!',
-          roleLabel: 'Operations Admin (Read/Write Sandbox)'
-        },
-        features: [
-          {
-            id: 'login',
-            index: '01',
-            title: 'Login & Demo Access',
-            summary: 'How to sign in using the public demo account and explore the sandbox environment safely.',
-            isDemoLogin: true,
-            steps: [
-              { title: 'Open the Login Portal', desc: 'Navigate to the GudangKu demo portal link below or click the Login button on the landing bar.' },
-              { title: 'Use the Demo Credentials', desc: 'Copy the pre-configured Operations Admin email and password from the credentials box below. No registration is required.' },
-              { title: 'Enter the Sandbox Dashboard', desc: 'Click "Sign In". You will land on the live overview pre-loaded with 40+ realistic sample shipments that reset every 24 hours.' }
-            ]
-          },
-          {
-            id: 'dashboard',
-            index: '02',
-            title: 'Dashboard Overview & Tracking',
-            summary: 'Reading KPI summary cards, active fleet counts, and identifying delayed shipments.',
-            steps: [
-              { title: 'Inspect the Status Strip', desc: 'The top row displays live counts for Pending, Packed, In Transit, and Delivered packages.' },
-              { title: 'Spot Delayed Items', desc: 'Shipments sitting in "Pending" for over 24 hours are automatically flagged with an orange border marker for priority attention.' },
-              { title: 'Open the Timeline Drawer', desc: 'Click any shipment row to slide open the detailed tracking history with timestamps and assigned handler names.' }
-            ]
-          },
-          {
-            id: 'create-shipment',
-            index: '03',
-            title: 'Creating & Updating Shipments',
-            summary: 'Registering new outbound packages and advancing their delivery status.',
-            steps: [
-              { title: 'Click "+ New Shipment"', desc: 'Located at the top right of the dashboard. A clean form modal will appear.' },
-              { title: 'Fill Route & Manifest Details', desc: 'Enter recipient name, destination warehouse code, package weight, and priority tier.' },
-              { title: 'Advance Lifecycle Status', desc: 'Once saved, use the inline status dropdown to move the item from Pending to Packed or In Transit.' }
-            ]
-          },
-          {
-            id: 'reports',
-            index: '04',
-            title: 'Reports & Status Filters',
-            summary: 'Filtering historical dispatch data and exporting clean summary tables.',
-            steps: [
-              { title: 'Apply Multi-Criteria Filters', desc: 'Combine date range selectors with status pills to narrow down daily or weekly outbound volume.' },
-              { title: 'Search by AWB or Recipient', desc: 'The instant search bar queries shipment IDs and destination codes without reloading the page.' },
-              { title: 'Export Summary CSV', desc: 'Click "Export CSV" to download a formatted spreadsheet ready for accounting or client reporting.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'rapbs',
-        index: '02',
-        category: 'SASS',
-        title: 'RAPBS System',
-        subtitle: 'School Budget & Financial Management Module',
-        year: '2025',
-        role: 'Backend & Fullstack Developer',
-        shortDesc: 'Structured annual school budgeting and expenditure tracking module featuring multi-level approval workflows and real-time variance reporting.',
-        problem: 'Annual school budget planning (RAPBS) relied on fragmented Excel files across departments, making approval tracking and budget-vs-actual comparisons error-prone.',
-        solution: 'Engineered a Laravel-based financial module with strict chart-of-accounts mapping, automated balance calculations, and printable approval sheets.',
-        tags: ['Laravel', 'React.js', 'REST APIs', 'MySQL'],
-        techBreakdown: [
-          { name: 'Laravel', role: 'Core Backend', rationale: 'Robust validation, Eloquent ORM relationships, and secure role-permission middleware.' },
-          { name: 'MySQL', role: 'Financial Storage', rationale: 'Reliable decimal precision storage for currency values and audit history tables.' },
-          { name: 'React.js', role: 'Interactive Grid', rationale: 'Instant client-side calculation feedback while filling quarterly budget line items.' },
-          { name: 'GitHub', role: 'Version Control', rationale: 'Branch-protected deployments ensuring zero downtime during budget submission weeks.' }
-        ],
-        highlights: [
-          'Multi-tier approval chain: Department Head → Treasurer → Principal.',
-          'Automatic budget ceiling enforcement to prevent over-allocation.',
-          'Real-time variance indicators comparing Planned vs. Realized funds.',
-          'Clean audit trail capturing every revision with actor and timestamp.'
-        ],
-        demo: {
-          url: 'https://demo-rapbs.ryan.dev',
-          email: 'bendahara@rapbs.demo',
-          password: 'SchoolBudget#25',
-          roleLabel: 'School Treasurer (Sandbox Mode)'
-        },
-        features: [
-          {
-            id: 'login',
-            index: '01',
-            title: 'Login & Demo Access',
-            summary: 'Access the RAPBS financial sandbox with pre-loaded school budget periods.',
-            isDemoLogin: true,
-            steps: [
-              { title: 'Navigate to RAPBS Demo', desc: 'Open the demo portal using the link below.' },
-              { title: 'Authenticate as Treasurer', desc: 'Copy the demo Treasurer email and password to unlock budget drafting and approval views.' },
-              { title: 'Select Fiscal Year 2025/2026', desc: 'After signing in, confirm the active fiscal year in the top header dropdown.' }
-            ]
-          },
-          {
-            id: 'drafting',
-            index: '02',
-            title: 'Budget Drafting & Line Items',
-            summary: 'How to create annual budget categories and allocate quarterly funds.',
-            steps: [
-              { title: 'Choose a Budget Category', desc: 'Select Operational, Infrastructure, or Academic programs from the sidebar index.' },
-              { title: 'Add Line Item Details', desc: 'Specify unit price, quantity, and target quarter. The subtotal calculates automatically.' },
-              { title: 'Submit for Review', desc: 'Once all items match the allocated ceiling, click "Submit Draft" to lock and forward it to the Principal.' }
-            ]
-          },
-          {
-            id: 'approvals',
-            index: '03',
-            title: 'Approval Workflow',
-            summary: 'Reviewing submitted budgets, adding revision notes, and signing off.',
-            steps: [
-              { title: 'Open Pending Queue', desc: 'The Approvals tab lists all drafts waiting for sign-off.' },
-              { title: 'Inspect Line Variance', desc: 'Compare requested amounts against the previous fiscal year right inside the review panel.' },
-              { title: 'Approve or Request Revision', desc: 'Use the crisp action buttons at the bottom. Revision requests require a short comment.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'atlas-orion',
-        index: '03',
-        category: 'Other Projects',
-        title: 'ATLAS & ORION',
-        subtitle: 'Internal Systems & Accounting Dashboard Suite',
-        year: '2024',
+        category: 'SaaS',
+        title: 'Mumtaz School Platform',
+        subtitle: 'Multi-School Management System',
+        year: '2022',
         role: 'Backend Developer',
-        shortDesc: 'Unified internal operational suite pairing ATLAS (asset & user administration) with ORION (double-entry accounting & financial dashboard).',
-        problem: 'Two separate legacy tools required duplicate data entry for vendors, invoices, and internal assets, causing reporting mismatches at month-end.',
-        solution: 'Designed clean shared REST APIs connecting ATLAS and ORION under one authentication umbrella with consistent editorial reporting dashboards.',
-        tags: ['Node.js', 'REST APIs', 'React.js', 'Postman'],
+        shortDesc: 'Web-based school management platform covering academics, finance, payroll, admissions, exams, library, and canteen, with a separate role for each type of user.',
+        problem: 'Schools run academics, billing, staffing, and admissions in separate tools, so the same student and payment data has to be kept in step by hand.',
+        solution: 'One modular Laravel application where each department has its own module, and role-based access decides what every account can see and do.',
+        tags: ['Laravel', 'PHP', 'PostgreSQL', 'Docker', 'GitHub Actions'],
         techBreakdown: [
-          { name: 'Node.js', role: 'API Gateway', rationale: 'Centralized service layer unifying ATLAS and ORION data contracts.' },
-          { name: 'React.js', role: 'Dashboard UI', rationale: 'High-contrast financial tables and clean summary cards built for long sessions.' },
-          { name: 'REST APIs', role: 'Integration', rationale: 'Idempotent endpoints protecting financial journal entries from duplicate writes.' },
-          { name: 'Postman', role: 'API Spec', rationale: 'Shared team workspace with environment variables for staging and production.' }
+          { name: 'Laravel 5.6 / PHP 7.4', role: 'Core Backend', rationale: 'Modular architecture with 15 modules, from Academic and Finance to CBT and Canteen.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Stores academic, financial, and staffing records for multiple schools.' },
+          { name: 'Role-Based Access', role: 'Authorization', rationale: 'Roles and permissions are assigned per school, for staff, students, and parents.' },
+          { name: 'Docker & GitHub Actions', role: 'Build & Test', rationale: 'Every push builds the image, migrates, seeds demo data, and runs a login smoke test.' }
         ],
         highlights: [
-          'Single Sign-On (SSO) style session sharing between ATLAS and ORION.',
-          'Balanced double-entry validation rejecting unbalanced journal entries.',
-          'Fast keyboard-friendly table navigation for accounting operators.',
-          'Automated monthly closing checklist and balance snapshot exports.'
+          'More than 20 demo roles, including principal, teacher, treasurer, student, and parent.',
+          'Finance module with chart of accounts, tuition billing, payments, and journals.',
+          'RAPBS module for drafting school budgets and tracking their realization.',
+          'Originally developed at PT. Class Indonesia. This demo contains fictional data only.'
         ],
         demo: {
-          url: 'https://demo-atlas.ryan.dev',
-          email: 'finance@atlas-orion.demo',
-          password: 'OrionSuite!24',
-          roleLabel: 'Finance Analyst (Demo Sandbox)'
+          url: 'https://platform-core-production-3729fa7c.up.railway.app/auth/login',
+          username: 'admin',
+          password: 'demo1234',
+          roleLabel: 'School Administrator',
+          note: 'Choose the school "SMA Mumtaz Demo" on the login form. All data is fictional.'
         },
         features: [
           {
             id: 'login',
             index: '01',
             title: 'Login & Demo Access',
-            summary: 'Sign in to the unified ATLAS & ORION dashboard suite using the demo analyst account.',
-            isDemoLogin: true,
+            summary: 'Sign in to the demo school and pick the role you want to explore.',
             steps: [
-              { title: 'Open Unified Login', desc: 'Visit the ATLAS & ORION portal link provided below.' },
-              { title: 'Copy Demo Credentials', desc: 'Use the Finance Analyst email and password to authenticate both modules in one click.' },
-              { title: 'Switch Between Modules', desc: 'Use the top switcher pill to toggle seamlessly between ATLAS (Operations) and ORION (Accounting).' }
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button. The first load can take a few seconds.' },
+              { title: 'Choose the School', desc: 'Select "SMA Mumtaz Demo" in the Sekolah field.' },
+              { title: 'Sign In', desc: 'Enter the demo username and password shown on this page, then click "Sign in".' },
+              { title: 'Try Another Role', desc: 'The same password works for other usernames, such as kepsek (principal), guru (teacher), bendahara (treasurer), siswa (student), and ortu (parent).' }
             ]
           },
           {
-            id: 'journal',
+            id: 'back-office',
             index: '02',
-            title: 'ORION Journal Entries',
-            summary: 'Creating balanced debit/credit entries and inspecting the general ledger.',
+            title: 'Back Office & Academics',
+            summary: 'Open the admin panel and browse students, classes, and schedules.',
             steps: [
-              { title: 'Click "New Journal Entry"', desc: 'Enter transaction date, reference code, and brief description.' },
-              { title: 'Balance Debit & Credit', desc: 'The live footer ensures Debit equals Credit before the Save button becomes active.' },
-              { title: 'Verify in Ledger', desc: 'Approved entries appear instantly inside the General Ledger table.' }
+              { title: 'Open Back Office', desc: 'After signing in as admin, choose "Back Office" in the main menu.' },
+              { title: 'Browse Students', desc: 'Under "Peserta Didik", open "Daftar Peserta Didik" to see the student list.' },
+              { title: 'Check Classes and Schedules', desc: 'Open "Rombel Kelas" for class groups and "Jadwal Pelajaran" for the timetable.' }
             ]
           },
           {
-            id: 'assets',
+            id: 'finance',
             index: '03',
-            title: 'ATLAS Asset Directory',
-            summary: 'Managing internal hardware, software licenses, and department assignments.',
+            title: 'Finance & Billing',
+            summary: 'Follow tuition bills, incoming payments, and the general journal.',
             steps: [
-              { title: 'Filter by Department', desc: 'View assigned assets across Engineering, Finance, and Operations teams.' },
-              { title: 'Update Assignment Status', desc: 'Mark items as Active, In Maintenance, or Retired with full audit notes.' }
+              { title: 'Open the Finance Dashboard', desc: 'In Back Office, open "Keuangan" and then "Dashboard".' },
+              { title: 'Review Bills and Payments', desc: 'Under "Transaksi", open "Tagihan" for bills and "Penerimaan" for student payments.' },
+              { title: 'Read the Journal and Reports', desc: 'Open "Jurnal Umum" for journal entries and "Laporan Keuangan" for reports.' }
+            ]
+          },
+          {
+            id: 'rapbs',
+            index: '04',
+            title: 'School Budget (RAPBS)',
+            summary: 'See how a school budget is drafted, realized, and reported.',
+            steps: [
+              { title: 'Open the RAPBS Menu', desc: 'In Back Office, expand "RAPBS".' },
+              { title: 'View the Budget Draft', desc: 'Open "Pembuatan RAPBS" to see where budgets are drafted.' },
+              { title: 'Compare with Realization', desc: 'Use "Realisasi RAPBS" and "Laporan RAPBS" to follow income, spending, and reports.' }
             ]
           }
         ]
       },
       {
-        id: 'edu-evolved',
+        id: 'insightstream',
+        index: '02',
+        category: 'AI Agent',
+        title: 'InsightStream',
+        subtitle: 'Sales & Marketing Analytics Agent',
+        year: '2026',
+        role: 'AI & Fullstack Developer',
+        shortDesc: 'Chat assistant for marketing teams. Ask about products, audiences, campaigns, or performance in plain language and get an answer drawn from real query results.',
+        problem: 'Marketing teams need quick answers from their data, but writing SQL or waiting for a report slows down everyday decisions.',
+        solution: 'An AI service turns each question into SQL, the backend validates it against strict rules, and the result comes back as a short explanation with a table or chart.',
+        tags: ['Next.js', 'Node.js', 'FastAPI', 'SQLite', 'Groq'],
+        techBreakdown: [
+          { name: 'Next.js', role: 'Chat UI', rationale: 'Shows answers as text, tables, or bar charts depending on the result.' },
+          { name: 'Express & TypeScript', role: 'Backend API', rationale: 'Clean Architecture backend that owns the database and all SQL safety rules.' },
+          { name: 'FastAPI & Groq', role: 'AI Service', rationale: 'Classifies intent, generates SQL, and writes the answer in Indonesian.' },
+          { name: 'SQLite', role: 'Data Store', rationale: 'Seeded with sample products, audiences, campaigns, and performance metrics.' }
+        ],
+        highlights: [
+          'Only single SELECT statements on approved tables and columns can run.',
+          'Results are limited to 100 rows per query.',
+          'The AI service never connects to the database directly.',
+          'Three separate services, each with its own tests in GitHub Actions.'
+        ],
+        demo: {
+          url: 'https://insightsream-fe-production.up.railway.app/',
+          note: 'No account needed. The assistant answers in Indonesian, using sample data.'
+        },
+        features: [
+          {
+            id: 'ask',
+            index: '01',
+            title: 'Asking a Question',
+            summary: 'Get answers from the sample marketing data in plain language.',
+            steps: [
+              { title: 'Open the Chat', desc: 'Use the "Open Live Demo" button. No login is required.' },
+              { title: 'Type a Question', desc: 'Try "Tampilkan 5 produk dengan harga tertinggi" (show the 5 highest-priced products), then click "Tanya".' },
+              { title: 'Read the Answer', desc: 'A reply usually takes a few seconds. Lists appear as a table or chart under the explanation.' }
+            ]
+          },
+          {
+            id: 'explore',
+            index: '02',
+            title: 'Exploring the Data',
+            summary: 'Know what the assistant can answer and how to follow up.',
+            steps: [
+              { title: 'Check the Summary Bar', desc: 'The top of the page shows total products, active campaigns, and conversion.' },
+              { title: 'Ask About Four Topics', desc: 'The data covers products, audiences, campaigns, and performance metrics.' },
+              { title: 'Ask a Follow-Up', desc: 'Continue in the same chat. The conversation history is sent along with your next question.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'xelda',
+        index: '03',
+        category: 'AI Agent',
+        title: 'Xelda',
+        subtitle: 'Location Intelligence AI Agent',
+        year: '2026',
+        role: 'Frontend Developer',
+        shortDesc: 'AI agent for location intelligence. Ask in plain language and it analyzes location data to produce summaries, detect anomalies, and surface movement patterns on interactive maps.',
+        problem: 'Raw location data is hard to read at scale, and useful patterns stay hidden in long lists of points.',
+        solution: 'An interactive map interface with an AI chat window that summarizes the location data being viewed.',
+        tags: ['Next.js', 'React.js', 'TypeScript', 'Mapbox'],
+        techBreakdown: [
+          { name: 'Next.js 15', role: 'Web App', rationale: 'App Router with protected routes and role-based access.' },
+          { name: 'Mapbox GL', role: 'Interactive Maps', rationale: 'Displays location history and heatmaps.' },
+          { name: 'TanStack Query & Zustand', role: 'State', rationale: 'Separates server data from local interface state.' },
+          { name: 'LLM API', role: 'AI Chat', rationale: 'Requests go through a server-side route, so provider keys stay off the browser.' }
+        ],
+        highlights: [
+          'AI chat window with streamed answers.',
+          'Map views with heatmaps and historical timelines.',
+          'Role-based access from administrator to client.'
+        ],
+        demo: {
+          url: 'https://zelda-fe.vercel.app/home',
+          note: 'This demo requires an account. A public demo account is not available yet, so only the sign-in page is open.'
+        },
+        features: [
+          {
+            id: 'access',
+            index: '01',
+            title: 'Getting Access',
+            summary: 'How to see the application while there is no public demo account.',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button to see the sign-in page.' },
+              { title: 'Sign In with an Account', desc: 'The maps and AI chat open after signing in. A public demo account will be listed here once it is ready.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'physics-monitoring',
         index: '04',
-        category: 'Other Projects',
-        title: 'Edu Evolved',
-        subtitle: 'Educational Web Application Platform',
-        year: '2024',
-        role: 'Fullstack Developer',
-        shortDesc: 'Focused learning management web app built for structured course progression, assignment submissions, and clear student progress tracking.',
-        problem: 'Existing LMS tools felt bloated and distracting, slowing down both instructors uploading materials and students tracking weekly deadlines.',
-        solution: 'Crafted a minimal, distraction-free editorial LMS prioritizing fast reading typography, clear module progress bars, and simple grading workflows.',
-        tags: ['Next.js', 'React.js', 'Node.js', 'Figma'],
-        techBreakdown: [
-          { name: 'Next.js', role: 'Fullstack Web', rationale: 'Fast static lesson delivery combined with dynamic API routes for submissions.' },
-          { name: 'React.js', role: 'UI Components', rationale: 'Accessible lesson readers, quiz cards, and progress trackers.' },
-          { name: 'Node.js', role: 'Backend Logic', rationale: 'Handles assignment uploads, grading calculations, and notifications.' },
-          { name: 'Figma', role: 'Design System', rationale: 'Created strict spacing and typographic scales before writing code.' }
-        ],
-        highlights: [
-          'Zero-clutter reading mode for course notes and code exercises.',
-          'Visual progress index showing completed vs. upcoming modules.',
-          'Streamlined instructor grading queue with inline feedback.',
-          'Mobile-first responsive layout for students learning on phones.'
-        ],
-        demo: {
-          url: 'https://demo-eduevolved.ryan.dev',
-          email: 'student@eduevolved.demo',
-          password: 'LearnFast2024',
-          roleLabel: 'Demo Student Account'
-        },
-        features: [
-          {
-            id: 'login',
-            index: '01',
-            title: 'Login & Demo Access',
-            summary: 'Explore Edu Evolved as a student with pre-enrolled web development courses.',
-            isDemoLogin: true,
-            steps: [
-              { title: 'Go to Student Portal', desc: 'Open the Edu Evolved demo link below.' },
-              { title: 'Paste Demo Account', desc: 'Sign in using the Student email and password from the credentials card.' },
-              { title: 'Open Your Active Course', desc: 'Select "Backend Fundamentals" from your enrolled dashboard.' }
-            ]
-          },
-          {
-            id: 'courses',
-            index: '02',
-            title: 'Course Reader & Progress',
-            summary: 'Navigating lessons, reading notes, and marking modules complete.',
-            steps: [
-              { title: 'Browse the Module Index', desc: 'Every course breaks lessons into crisp numbered chapters on the left panel.' },
-              { title: 'Mark as Complete', desc: 'Click the completion button at the bottom of each lesson to update your overall course progress.' }
-            ]
-          },
-          {
-            id: 'assignments',
-            index: '03',
-            title: 'Submitting Assignments',
-            summary: 'Uploading project links or notes and viewing instructor feedback.',
-            steps: [
-              { title: 'Open Assignment Tab', desc: 'Check upcoming deadlines highlighted with clear date badges.' },
-              { title: 'Submit Repository Link', desc: 'Paste your GitHub URL and click Submit. Status immediately shifts to "Submitted".' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'cs-agent-ai',
-        index: '05',
-        category: 'AI - Agent',
-        title: 'OpsBot AI Agent',
-        subtitle: 'Automated Support & SQL Query Agent',
-        year: '2026',
-        role: 'AI & Backend Engineer',
-        shortDesc: 'Autonomous tool-calling AI agent that resolves Tier-1 customer tickets, queries internal PostgreSQL reports safely, and escalates edge cases to Slack.',
-        problem: 'Support engineers spent hours answering repetitive order-status questions and writing routine read-only SQL queries for operations managers.',
-        solution: 'Built a guardrailed Node.js agent loop with structured JSON tool calls, read-only database views, and instant citation logs for every automated reply.',
-        tags: ['Node.js', 'LLM APIs', 'PostgreSQL', 'REST APIs'],
-        techBreakdown: [
-          { name: 'Node.js', role: 'Agent Orchestrator', rationale: 'Manages multi-step tool execution, timeouts, and retry queues cleanly.' },
-          { name: 'PostgreSQL', role: 'Read-Only Views', rationale: 'Restricts AI-generated queries to safe, audited reporting views.' },
-          { name: 'React.js', role: 'Audit Console', rationale: 'Displays every reasoning step and tool payload for human review.' },
-          { name: 'Postman', role: 'Webhook QA', rationale: 'Verifies Slack and ticketing webhook contracts under load.' }
-        ],
-        highlights: [
-          'Deterministic JSON schema validation before executing any tool call.',
-          'Human-in-the-loop approval toggle for sensitive refund requests.',
-          'Full trace logs showing prompt, tool call, latency, and token usage.'
-        ],
-        demo: {
-          url: 'https://demo-opsbot.ryan.dev',
-          email: 'reviewer@opsbot.demo',
-          password: 'AgentDemo2026!',
-          roleLabel: 'Agent Reviewer (Sandbox)'
-        },
-        features: [
-          {
-            id: 'login',
-            index: '01',
-            title: 'Login & Demo Access',
-            summary: 'Sign in to test the OpsBot sandbox conversation and inspect tool traces.',
-            isDemoLogin: true,
-            steps: [
-              { title: 'Open OpsBot Console', desc: 'Visit the sandbox link below using your browser.' },
-              { title: 'Sign In as Reviewer', desc: 'Copy the Reviewer email and password to unlock the live agent chat and trace inspector.' },
-              { title: 'Run a Sample Prompt', desc: 'Try asking: "Show me delayed shipments from Jakarta warehouse this week."' }
-            ]
-          },
-          {
-            id: 'traces',
-            index: '02',
-            title: 'Inspecting Tool Traces',
-            summary: 'Audit every SQL query and API call made by the agent.',
-            steps: [
-              { title: 'Select Any Reply', desc: 'Click the "View Trace" badge beneath an agent message.' },
-              { title: 'Review Parameters', desc: 'Inspect the exact read-only query, row count, and execution time in milliseconds.' }
-            ]
-          }
-        ]
-      },
-      {
-        id: 'smart-greenhouse',
-        index: '06',
         category: 'IoT',
-        title: 'AgroNode Telemetry',
-        subtitle: 'IoT Greenhouse Sensor Dashboard',
-        year: '2025',
-        role: 'IoT & Fullstack Developer',
-        shortDesc: 'Real-time temperature, humidity, and soil moisture telemetry dashboard fed by ESP32 nodes over MQTT with automated threshold alerts.',
-        problem: 'Manual greenhouse checks missed sudden midday heat spikes, leading to inconsistent crop hydration and wasted irrigation water.',
-        solution: 'Paired lightweight ESP32 firmware with an MQTT-to-REST ingestion pipeline and a crisp web dashboard featuring live alert rules.',
-        tags: ['ESP32', 'MQTT', 'Node.js', 'React.js'],
+        title: 'Physics Monitoring',
+        subtitle: 'Temperature, Humidity & Water Level Dashboard',
+        year: '2021',
+        role: 'Fullstack Developer',
+        shortDesc: 'Monitoring website for the Physical Oceanography and Atmospheric Science Laboratory at Sriwijaya University, showing temperature, humidity, and water level readings.',
+        problem: 'Laboratory readings need to be easy to check from anywhere, together with their history.',
+        solution: 'A lightweight PHP dashboard with one page per measurement, charts, and CSV export for further analysis.',
+        tags: ['PHP', 'PostgreSQL', 'Chart.js', 'Docker'],
         techBreakdown: [
-          { name: 'Node.js', role: 'MQTT Bridge', rationale: 'Subscribes to device topics and persists time-series readings reliably.' },
-          { name: 'React.js', role: 'Live Dashboard', rationale: 'Clear high-contrast telemetry cards readable on mobile in bright sunlight.' },
-          { name: 'REST APIs', role: 'Rule Engine', rationale: 'Configures per-zone moisture thresholds and notification webhooks.' },
-          { name: 'PostgreSQL', role: 'History Store', rationale: 'Retains 90-day hourly rollups for seasonal comparison.' }
+          { name: 'PHP 8.3', role: 'Backend', rationale: 'Framework-free application using prepared statements and hashed passwords.' },
+          { name: 'PostgreSQL', role: 'History Store', rationale: 'Keeps temperature, humidity, and water level readings.' },
+          { name: 'Chart.js', role: 'Charts', rationale: 'Draws a line chart for each measurement.' },
+          { name: 'GitHub Actions', role: 'CI/CD & Schedule', rationale: 'Tests the application and can trigger scheduled data collection.' }
         ],
         highlights: [
-          'Low-power ESP32 polling with automatic reconnect and local buffering.',
-          'Instant orange alert banners when humidity or soil moisture drifts out of range.',
-          'Per-zone device health badges showing last heartbeat timestamp.'
+          'Separate pages for temperature, humidity, and water level.',
+          'Paginated history and CSV download.',
+          'The online demo uses Open-Meteo weather data for the campus area instead of physical sensors.'
         ],
         demo: {
-          url: 'https://demo-agronode.ryan.dev',
-          email: 'operator@agronode.demo',
-          password: 'IoTMonitor#25',
-          roleLabel: 'Farm Operator (Live Simulated Feed)'
+          url: 'https://physics-monitoring-production.up.railway.app/',
+          username: 'admin',
+          password: 'admin123',
+          roleLabel: 'Demo Administrator',
+          note: 'The login form is already filled in. If the first load shows an error, wait a moment and refresh.'
         },
         features: [
           {
             id: 'login',
             index: '01',
             title: 'Login & Demo Access',
-            summary: 'Monitor simulated live greenhouse nodes with pre-configured alert rules.',
-            isDemoLogin: true,
+            summary: 'Enter the dashboard with the prefilled demo account.',
             steps: [
-              { title: 'Open AgroNode Portal', desc: 'Navigate to the telemetry demo URL below.' },
-              { title: 'Authenticate as Operator', desc: 'Use the provided Operator credentials to access all greenhouse zones.' },
-              { title: 'Check Live Heartbeats', desc: 'Verify the active ESP32 status indicators updating in the top strip.' }
+              { title: 'Open the Demo', desc: 'Use the "Open Live Demo" button. You will be taken to the login form.' },
+              { title: 'Click "Sign in"', desc: 'The demo username and password are already filled in.' }
             ]
           },
           {
-            id: 'alerts',
+            id: 'readings',
             index: '02',
-            title: 'Threshold Alert Rules',
-            summary: 'Adjust moisture and temperature limits per sensor node.',
+            title: 'Viewing Readings',
+            summary: 'Check the latest value and the history of each measurement.',
             steps: [
-              { title: 'Open Zone Settings', desc: 'Click any greenhouse zone card and switch to the Thresholds tab.' },
-              { title: 'Save New Range', desc: 'Set minimum soil moisture % and click Save to immediately update alert triggers.' }
+              { title: 'Choose a Measurement', desc: 'Use the menu to open "Suhu" (temperature), "Kelembaban" (humidity), or "Ketinggian Air" (water level).' },
+              { title: 'Browse the History', desc: 'The newest reading is shown first. Use the page links to see older readings, 20 at a time.' }
             ]
-          }
-        ]
-      },
-      {
-        id: 'dev-journal',
-        index: '07',
-        category: 'Blog',
-        title: 'Ryan Notes',
-        subtitle: 'Engineering Blog & Architecture Write-ups',
-        year: '2026',
-        role: 'Author & Developer',
-        shortDesc: 'Minimal editorial engineering blog covering REST API design patterns, PostgreSQL indexing trade-offs, and practical lessons from shipping internal tools.',
-        problem: 'Technical notes and post-mortems were scattered across private docs and chats, making them hard to reference or share with teammates.',
-        solution: 'Built a fast static-first publishing workflow with clean reading typography, tag filtering, and zero-clutter code blocks.',
-        tags: ['Next.js', 'Markdown', 'Tailwind', 'Figma'],
-        techBreakdown: [
-          { name: 'Next.js', role: 'Static Publishing', rationale: 'Instant page loads with clean SEO metadata and OpenGraph previews.' },
-          { name: 'Figma', role: 'Reading Layout', rationale: 'Tuned line-height, measure, and contrast for comfortable long-form reading.' },
-          { name: 'GitHub', role: 'Content Workflow', rationale: 'Every article is versioned as Markdown with pull-request proofreading.' }
-        ],
-        highlights: [
-          'Distraction-free editorial layout with crisp monospace code blocks.',
-          'Instant topic filtering across Backend, Databases, and System Design.',
-          'Estimated reading time and section anchor links on every post.'
-        ],
-        demo: {
-          url: 'https://notes.ryan.dev',
-          email: 'reader@notes.ryan.dev',
-          password: 'PublicNoLogin!',
-          roleLabel: 'Public Reader (Open Access)'
-        },
-        features: [
+          },
           {
-            id: 'login',
-            index: '01',
-            title: 'Access & Reading Mode',
-            summary: 'Browse all published engineering notes directly—no account required.',
-            isDemoLogin: true,
+            id: 'export',
+            index: '03',
+            title: 'Charts & CSV Export',
+            summary: 'Open a chart or download the readings from the admin area.',
             steps: [
-              { title: 'Open Ryan Notes', desc: 'Visit the public blog link below.' },
-              { title: 'Filter by Topic', desc: 'Click any category tag to jump straight to Backend, IoT, or AI notes.' },
-              { title: 'Copy Code Snippets', desc: 'Use the crisp Copy button on any code block inside an article.' }
+              { title: 'Open the Admin Area', desc: 'Choose "Admin" in the menu and click "Sign in". This form is also prefilled.' },
+              { title: 'Show the Chart', desc: 'Click "Tampilkan Grafik" to open the line chart.' },
+              { title: 'Download the Data', desc: 'Click "Download Data" to save the readings as a CSV file.' }
             ]
           }
         ]
       }
     ];
 
-    const PROJECT_CATEGORIES = ['All', 'AI - Agent', 'SASS', 'IoT', 'Blog', 'Other Projects'];
+    // Categories without a project are hidden until one is added.
+    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'SaaS', 'IoT', 'Blog', 'Other Projects']
+      .filter(cat => cat === 'All' || PROJECTS.some(p => p.category === cat));
 
     // ==========================================
     // 2. STATE, SLIDER CONTROLLER & CLIENT-SIDE ROUTER
     // ==========================================
     let currentState = {
       view: 'home', // 'home' | 'detail' | 'howto'
-      projectId: 'gudangku',
-      featureId: 'dashboard',
+      projectId: 'mumtaz-school',
+      featureId: 'login',
       selectedCategory: 'All',
     };
 
@@ -752,7 +563,7 @@
     }
 
     function getDocFeatures(project) {
-      return (project.features || []).filter(f => !f.isDemoLogin);
+      return project.features || [];
     }
 
     function navigateTo(view, projectId = null, featureId = null) {
@@ -763,7 +574,7 @@
       } else if (view === 'howto' && projectId) {
         const proj = PROJECTS.find(p => p.id === projectId) || PROJECTS[0];
         const docs = getDocFeatures(proj);
-        currentState.featureId = docs[0] ? docs[0].id : (proj.features[0]?.id || 'dashboard');
+        currentState.featureId = docs[0] ? docs[0].id : (proj.features[0]?.id || 'login');
       }
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -956,6 +767,7 @@
               Detail Project
               <span aria-hidden="true">→</span>
             </button>
+            ${renderDemoLink(project)}
           </div>
         </article>
       `;
@@ -1045,6 +857,45 @@
       `;
     }
 
+    function renderDemoLink(project, extraClass = '') {
+      return `
+        <a href="${project.demo.url}" target="_blank" rel="noopener noreferrer" class="btn-editorial bg-accent text-white px-4 py-2.5 text-sm font-bold inline-flex items-center gap-2 ${extraClass}">
+          Open Live Demo
+          <span aria-hidden="true">↗</span>
+        </a>
+      `;
+    }
+
+    function renderDemoPanel(project) {
+      const demo = project.demo;
+      const credential = (label, value) => `
+        <div class="flex items-center justify-between gap-3 border-[1.5px] border-ink bg-cream px-3 py-2">
+          <div class="min-w-0">
+            <div class="font-mono text-[10px] uppercase tracking-wider text-ink/60">${label}</div>
+            <div class="font-mono text-sm font-bold break-all">${value}</div>
+          </div>
+          <button onclick="copyText('${value}', '${label} copied')" class="font-mono text-xs font-bold text-accent hover:underline shrink-0" aria-label="Copy ${label.toLowerCase()}">Copy</button>
+        </div>
+      `;
+      return `
+        <section class="bg-white border-[1.5px] border-ink p-5 sm:p-6 mb-8" aria-label="Live demo">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-bold text-lg">Live Demo${demo.roleLabel ? ` <span class="font-mono text-xs font-medium text-ink/70">/ ${demo.roleLabel}</span>` : ''}</h2>
+              <p class="text-sm text-ink/80 leading-relaxed mt-1 max-w-2xl">${demo.note}</p>
+            </div>
+            ${renderDemoLink(project, 'shrink-0 self-start sm:self-center')}
+          </div>
+          ${demo.username ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              ${credential('Username', demo.username)}
+              ${credential('Password', demo.password)}
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
     function renderDetailPage() {
       const project = PROJECTS.find(p => p.id === currentState.projectId) || PROJECTS[0];
       const docFeatures = getDocFeatures(project);
@@ -1117,6 +968,8 @@
               </div>
             </div>
           </div>
+
+          ${renderDemoPanel(project)}
 
           <!-- Tech Stack & Highlights -->
           <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-10">
@@ -1216,6 +1069,8 @@
                 <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">${feature.title}</h1>
                 <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">${feature.summary}</p>
               </div>
+
+              ${renderDemoPanel(project)}
 
               <!-- Step-by-Step Blocks -->
               <div class="mt-8 flex flex-col gap-4">
