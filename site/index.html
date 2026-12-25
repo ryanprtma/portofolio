@@ -1068,11 +1068,101 @@
             ]
           }
         ]
+      },
+      {
+        id: 'crm-core',
+        index: '11',
+        category: 'Business Apps',
+        title: 'CRM Core',
+        subtitle: 'Client, Partner & HR Management',
+        year: '2023–2024',
+        role: 'Full Stack Developer',
+        shortDesc: 'Internal admin app that keeps partners, client activities, employees, and attendance in one place, with a REST API behind a Vue.js dashboard.',
+        problem: 'Client follow-ups, staff records, and leave requests are hard to connect when each lives in its own spreadsheet.',
+        solution: 'One dashboard for client, office, and HR work, where permissions decide which menus each role can open.',
+        tags: ['Laravel', 'PHP', 'Vue.js', 'TypeScript', 'PostgreSQL'],
+        techBreakdown: [
+          { name: 'Laravel 10 / PHP 8', role: 'REST API', rationale: 'Services for employees, partners, activities, and attendance.' },
+          { name: 'Vue 3 & TypeScript', role: 'Web App', rationale: 'Single-page dashboard with Pinia stores and Element Plus tables.' },
+          { name: 'PostgreSQL', role: 'Relational DB', rationale: 'Stores the organization structure, client, and attendance records.' },
+          { name: 'Cloudflare Workers & Vercel', role: 'Hosting', rationale: 'Static web app on Cloudflare, with the Laravel API on Vercel.' }
+        ],
+        highlights: [
+          'Role-based permissions for menus and actions.',
+          'Attendance, leave, and permission requests with approval.',
+          'Division tree and position hierarchy.',
+          'Partners, regions, and sub-partners, with a log of client activities.'
+        ],
+        demo: {
+          url: 'https://crm-core-ui.ryanapratama16.workers.dev/sign-in',
+          username: 'demo@crm-core.example',
+          password: 'demo1234',
+          roleLabel: 'Demo Viewer',
+          note: 'This account can open every menu but cannot change any data.'
+        },
+        features: [
+          {
+            id: 'login',
+            index: '01',
+            title: 'Login & Demo Access',
+            summary: 'Sign in to open the dashboard.',
+            image: 'images/previews/crm-core-login.webp',
+            steps: [
+              { title: 'Open the Login Page', desc: 'Use the "Open Live Demo" button.' },
+              { title: 'Sign In', desc: 'Enter the demo username and password shown on this page as the email and password, click "Continue", then "Ok, got it!".' }
+            ]
+          },
+          {
+            id: 'dashboard',
+            index: '02',
+            title: 'Dashboard',
+            summary: 'See your leave, absences, and open requests.',
+            image: 'images/previews/crm-core-dashboard.webp',
+            steps: [
+              { title: 'Read the Cards', desc: 'They show leave taken this year, leave balance, and absences.' },
+              { title: 'Check the Requests', desc: '"Request to Me" lists requests waiting for your approval, and "My Request" lists your own.' }
+            ]
+          },
+          {
+            id: 'employees',
+            index: '03',
+            title: 'Employee Records',
+            summary: 'Browse and search the employee list.',
+            image: 'images/previews/crm-core-employees.webp',
+            steps: [
+              { title: 'Open "Employee"', desc: 'It is under "Human Resources" in the left sidebar.' },
+              { title: 'Find Someone', desc: 'Type a name in the search box and press Enter.' },
+              { title: 'See More Details', desc: 'Click the arrow at the start of a row to show the address.' }
+            ]
+          },
+          {
+            id: 'divisions',
+            index: '04',
+            title: 'Organization Structure',
+            summary: 'View the company divisions as a tree.',
+            image: 'images/previews/crm-core-divisions.webp',
+            steps: [
+              { title: 'Open the Division Tree', desc: 'Under "Human Resources", open "Setup", then "Division Hirarcy".' },
+              { title: 'Read the Tree', desc: 'Each department is shown with the teams below it.' }
+            ]
+          },
+          {
+            id: 'partners',
+            index: '05',
+            title: 'Partners & Client Activities',
+            summary: 'Look up partners and follow the work done for clients.',
+            image: 'images/previews/crm-core-partners.webp',
+            steps: [
+              { title: 'Open the Partner List', desc: 'Under "Clients", open "Partners", then "Centrals".' },
+              { title: 'Follow the Activities', desc: 'Under "Office", open "Activity", then "Customers" to see each activity with its type and current step.' }
+            ]
+          }
+        ]
       }
     ];
 
     // Categories without a project are hidden until one is added.
-    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'Finance', 'Developer Tools', 'IoT', 'Blog', 'Other Projects']
+    const PROJECT_CATEGORIES = ['All', 'AI Agent', 'Geospatial', 'SaaS', 'Business Apps', 'Finance', 'Developer Tools', 'IoT', 'Blog', 'Other Projects']
       .filter(cat => cat === 'All' || PROJECTS.some(p => p.category === cat));
 
     // ==========================================
